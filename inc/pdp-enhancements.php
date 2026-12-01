@@ -120,10 +120,12 @@ JS;
 
     // Dejar que Slick controle float y width de los slides. Solo quitar el margen de grid
     // de WooCommerce, añadir separación interna y limitar la imagen al ancho del slide.
+    // Track flex: fila horizontal garantizada (evita el apilado por floats de la grilla WooCommerce).
     $css = <<<CSS
 .related.products ul.products.slick-slider{display:block;margin:0;}
 .related.products ul.products .slick-list{overflow:hidden;}
-.related.products ul.products li.product{margin:0!important;box-sizing:border-box;padding:0 10px;}
+.related.products ul.products .slick-track{display:flex!important;align-items:stretch;}
+.related.products ul.products li.product{margin:0!important;box-sizing:border-box;padding:0 10px;height:auto;}
 .related.products ul.products li.product img{width:100%!important;height:auto!important;}
 .related.products .slick-prev,.related.products .slick-next{z-index:3;width:36px;height:36px;}
 .related.products .slick-prev{left:-6px;} .related.products .slick-next{right:-6px;}
