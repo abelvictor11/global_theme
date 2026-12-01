@@ -98,10 +98,23 @@
 .gp-footer__bottom em { font-style: normal; }
 .gp-footer__bottom .optimus { margin: 0; }
 
-/* Reset de estilos previos del footer que puedan interferir */
-#footer.gp-footer .nav-main,
-#footer.gp-footer .menu-social { margin: 0; padding: 0; }
-#footer.gp-footer .menu-social { list-style: none; display: flex; gap: var(--gp-space-3); }
+/* Neutralizar el estilo horizontal del menú de footer previo → lista vertical */
+#footer.gp-footer .nav-main { margin: 0; padding: 0; border: 0; }
+#footer.gp-footer .nav-main::before,
+#footer.gp-footer .nav-main::after { display: none !important; content: none !important; }
+#footer.gp-footer .menu-footer {
+	margin: 0; padding: 0; border: 0; list-style: none;
+	display: flex; flex-direction: column; gap: var(--gp-space-2);
+	text-align: left;
+}
+#footer.gp-footer .menu-footer li {
+	margin: 0; padding: 0; border: 0; float: none; display: block; width: auto;
+}
+#footer.gp-footer .menu-footer a { text-transform: none; padding: 0; border: 0; display: inline; }
+
+/* Menú social: reset */
+#footer.gp-footer .menu-social { margin: 0; padding: 0; list-style: none; display: flex; gap: var(--gp-space-3); }
+#footer.gp-footer .menu-social li { margin: 0; padding: 0; float: none; }
 
 @media (max-width: 992px) {
   .gp-footer__grid { grid-template-columns: 1fr 1fr; gap: var(--gp-space-5); }
