@@ -1843,12 +1843,6 @@ body.search #main > .container > header .h2::after {
   color: var(--gp-muted);
 }
 
-.gp-product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.625rem, 2vw, 1.5rem);
-}
-
 .gp-home .producto-link {
   display: flex;
   height: 100%;
@@ -1915,12 +1909,6 @@ body.search #main > .container > header .h2::after {
 .gp-home #soporte-tecnico img {
   max-width: min(100%, 14rem);
   height: auto;
-}
-
-@media (max-width: 991.98px) {
-  .gp-product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 575.98px) {

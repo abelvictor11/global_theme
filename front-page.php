@@ -145,15 +145,15 @@ if (!empty($post_content)) {
 </aside>
 <?php endif; ?>
 
-<div class="container gp-home-campaigns">
+<div class="gp-home-campaigns">
     <?php global_render_slides_carousel(); ?>
 </div>
 
 <?php if (function_exists('wc_get_product')) : ?>
-<section id="productos">
+<section id="productos" aria-labelledby="gp-new-products-title">
     <div class="container">
         <header class="productos-header">
-            <h2 class="h2">Nuevos productos</h2>
+            <h2 id="gp-new-products-title" class="h2">Nuevos productos</h2>
         </header>
         <?php
         // Consulta directa de productos sin usar shortcode problemático
@@ -178,33 +178,39 @@ if (!empty($post_content)) {
         
         if ($products_query->have_posts()) :
         ?>
-            <div class="gp-product-grid">
-                <?php while ($products_query->have_posts()) : $products_query->the_post(); ?>
-                    <?php
-                    $card_product = wc_get_product(get_the_ID());
-                    if (!$card_product || !$card_product->is_visible()) {
-                        continue;
-                    }
-                    ?>
-                    <div class="producto-item">
-                        <div class="producto-card">
-                            <a href="<?php echo esc_url(get_permalink()); ?>" class="producto-link">
-                                <div class="producto-image">
-                                    <?php echo $card_product->get_image('woocommerce_thumbnail', array('alt' => '')); ?>
-                                    <?php if ($card_product->is_on_sale()) : ?>
-                                        <span class="producto-badge sale-badge">¡Oferta!</span>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="producto-info">
-                                    <h3 class="producto-title"><?php echo esc_html(get_the_title()); ?></h3>
-                                    <?php if ($price_html = $card_product->get_price_html()) : ?>
-                                        <div class="producto-price"><?php echo $price_html; ?></div>
-                                    <?php endif; ?>
-                                </div>
-                            </a>
+            <div class="gp-product-carousel" data-product-carousel>
+                <div class="gp-product-carousel__controls" hidden>
+                    <button class="gp-disclosure" type="button" data-previous aria-controls="gp-new-products" aria-label="<?php esc_attr_e('Productos anteriores', 'global'); ?>"><span aria-hidden="true">←</span></button>
+                    <button class="gp-disclosure" type="button" data-next aria-controls="gp-new-products" aria-label="<?php esc_attr_e('Siguientes productos', 'global'); ?>"><span aria-hidden="true">→</span></button>
+                </div>
+                <div class="gp-product-grid" id="gp-new-products" tabindex="0" role="region" aria-labelledby="gp-new-products-title">
+                    <?php while ($products_query->have_posts()) : $products_query->the_post(); ?>
+                        <?php
+                        $card_product = wc_get_product(get_the_ID());
+                        if (!$card_product || !$card_product->is_visible()) {
+                            continue;
+                        }
+                        ?>
+                        <div class="producto-item">
+                            <div class="producto-card">
+                                <a href="<?php echo esc_url(get_permalink()); ?>" class="producto-link">
+                                    <div class="producto-image">
+                                        <?php echo $card_product->get_image('woocommerce_thumbnail', array('alt' => '')); ?>
+                                        <?php if ($card_product->is_on_sale()) : ?>
+                                            <span class="producto-badge sale-badge">¡Oferta!</span>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="producto-info">
+                                        <h3 class="producto-title"><?php echo esc_html(get_the_title()); ?></h3>
+                                        <?php if ($price_html = $card_product->get_price_html()) : ?>
+                                            <div class="producto-price"><?php echo $price_html; ?></div>
+                                        <?php endif; ?>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                <?php endwhile; ?>
+                    <?php endwhile; ?>
+                </div>
             </div>
         <?php
             wp_reset_postdata();
