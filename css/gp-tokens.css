@@ -825,11 +825,23 @@ body.single-product .related.products ul.products > li > a:hover {
   text-decoration: underline;
 }
 
-body.woocommerce ul.products > li > a .woocommerce-loop-product__title,
-body.search .gp-search-results > li > a .woocommerce-loop-product__title {
+body.woocommerce ul.products > li > a .woocommerce-loop-product__title {
   color: var(--gp-profundo);
   font-size: clamp(.875rem, 1.5vw, 1rem);
   font-weight: 650;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* La búsqueda carga la misma tarjeta incluso fuera del contexto WooCommerce. */
+body.search .gp-search-results > li.product > a > .img {
+  aspect-ratio: 1;
+}
+
+body.search .gp-search-results > li.product > a .woocommerce-loop-product__title {
+  color: var(--gp-ink);
+  font-size: 1rem;
+  font-weight: 600;
   text-align: start;
   overflow-wrap: anywhere;
 }
