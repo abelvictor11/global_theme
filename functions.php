@@ -703,7 +703,7 @@ function custom_woocommerce_sidebar() {
         ?>
         <aside id="secondary" class="widget-area gp-catalog-sidebar">
             <details data-gp-catalog-details open>
-                <summary><?php esc_html_e('Categorías del catálogo', 'global'); ?></summary>
+                <summary><?php esc_html_e('Categorías', 'global'); ?></summary>
                 <?php dynamic_sidebar('woocommerce-sidebar'); ?>
             </details>
         </aside>
@@ -721,6 +721,18 @@ add_action('woocommerce_before_main_content', function () {
         gp_breadcrumbs();
     }
 }, 20);
+
+add_action('woocommerce_before_shop_loop', function () {
+    if (is_shop() || is_product_taxonomy()) {
+        echo '<div class="gp-catalog-toolbar">';
+    }
+}, 15);
+
+add_action('woocommerce_before_shop_loop', function () {
+    if (is_shop() || is_product_taxonomy()) {
+        echo '</div>';
+    }
+}, 35);
 
 // Opcional: desactivar el sidebar por defecto de WooCommerce para evitar duplicados
 add_action('init', function(){
@@ -742,7 +754,9 @@ class Simple_Categories_Widget extends WP_Widget {
         
         echo $args['before_widget'];
         
-        if (!empty($title)) {
+        $sidebar_has_title = ($args['id'] ?? '') === 'woocommerce-sidebar'
+            && wp_strip_all_tags($title) === __('Categorías', 'global');
+        if (!empty($title) && !$sidebar_has_title) {
             echo $args['before_title'] . $title . $args['after_title'];
         }
         

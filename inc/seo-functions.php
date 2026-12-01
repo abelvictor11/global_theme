@@ -740,20 +740,40 @@ function gp_breadcrumbs() {
         echo '<meta itemprop="position" content="' . $position++ . '">';
         echo '</li>';
         
-    } elseif (is_product_category()) {
-        $term = get_queried_object();
-        if ($term->parent) {
-            $parent = get_term($term->parent, 'product_cat');
+    } elseif (function_exists('is_shop') && (is_shop() || is_product_taxonomy())) {
+        $shop_id = wc_get_page_id('shop');
+        $shop_title = $shop_id > 0 ? get_the_title($shop_id) : __('Productos', 'global');
+        echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
+        if (is_shop()) {
+            echo '<span itemprop="name" aria-current="page">' . esc_html($shop_title) . '</span>';
+        } else {
+            echo '<a itemprop="item" href="' . esc_url(wc_get_page_permalink('shop')) . '"><span itemprop="name">' . esc_html($shop_title) . '</span></a>';
+        }
+        echo '<meta itemprop="position" content="' . $position++ . '">';
+        echo '</li>';
+
+        if (is_product_taxonomy()) {
+            $term = get_queried_object();
+            foreach (array_reverse(get_ancestors($term->term_id, $term->taxonomy, 'taxonomy')) as $ancestor_id) {
+                $ancestor = get_term($ancestor_id, $term->taxonomy);
+                if (!$ancestor || is_wp_error($ancestor)) {
+                    continue;
+                }
+                $link = get_term_link($ancestor);
+                if (is_wp_error($link)) {
+                    continue;
+                }
+                echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
+                echo '<a itemprop="item" href="' . esc_url($link) . '"><span itemprop="name">' . esc_html($ancestor->name) . '</span></a>';
+                echo '<meta itemprop="position" content="' . $position++ . '">';
+                echo '</li>';
+            }
             echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
-            echo '<a itemprop="item" href="' . get_term_link($parent) . '"><span itemprop="name">' . esc_html($parent->name) . '</span></a>';
+            echo '<span itemprop="name" aria-current="page">' . esc_html($term->name) . '</span>';
             echo '<meta itemprop="position" content="' . $position++ . '">';
             echo '</li>';
         }
-        echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
-        echo '<span itemprop="name">' . esc_html($term->name) . '</span>';
-        echo '<meta itemprop="position" content="' . $position++ . '">';
-        echo '</li>';
-        
+
     } elseif (is_singular('post')) {
         echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
         echo '<a itemprop="item" href="' . get_permalink(get_option('page_for_posts')) . '"><span itemprop="name">Blog</span></a>';
