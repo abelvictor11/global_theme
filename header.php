@@ -20,7 +20,6 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#007bff">
 <meta name="format-detection" content="telephone=no">
-<title><?php wp_title('|', true, 'right'); ?><?php bloginfo('name'); ?></title>
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,11 +52,12 @@ if (is_front_page()) {
 <?php endif ?>
 </head>
 <body <?php body_class($body_class); ?> id="body">
+<?php wp_body_open(); ?>
 	<div id="page">
 		<header id="header">
 			<aside class="info">
 				<div class="container">
-					<button id="burger" class="btn btn-black">
+					<button id="burger" type="button" aria-label="<?php esc_attr_e('Menú principal', 'global'); ?>" aria-controls="primary-navigation" class="btn btn-black">
 						<b></b>
 						<b></b>
 						<b></b>
@@ -74,7 +74,7 @@ if (is_front_page()) {
 				<a class="brand" href="<?php bloginfo('url') ?>">
 					<strong><img src="<?php bloginfo('template_url') ?>/img/logo.png" alt="<?php bloginfo('name') ?>" width="200" height="60" fetchpriority="high"></strong>
 				</a>
-				<nav class="nav-main">
+				<nav id="primary-navigation" class="nav-main" aria-label="<?php esc_attr_e('Menú principal', 'global'); ?>">
 					<?php wp_nav_menu(array( 'theme_location' => 'primary', 'menu_class' => 'menu-primary')) ?>
 				</nav>
 			</div>

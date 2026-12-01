@@ -130,7 +130,7 @@ add_filter('gp_settings_schema', 'gp_add_seo_settings_schema');
 function gp_schema_local_business() {
     global $OPTIONS;
     
-    if (!is_front_page()) {
+    if (defined('WPSEO_VERSION') || !is_front_page()) {
         return;
     }
     
@@ -146,8 +146,8 @@ function gp_schema_local_business() {
     
     // Dirección
     $street = isset($OPTIONS['street_address']) ? $OPTIONS['street_address'] : '';
-    $city = isset($OPTIONS['city']) ? $OPTIONS['city'] : 'Bogotá';
-    $state = isset($OPTIONS['state']) ? $OPTIONS['state'] : 'Cundinamarca';
+    $city = $OPTIONS['city'] ?? '';
+    $state = $OPTIONS['state'] ?? '';
     $postal = isset($OPTIONS['postal_code']) ? $OPTIONS['postal_code'] : '';
     $country = isset($OPTIONS['country']) ? $OPTIONS['country'] : 'CO';
     
@@ -156,7 +156,7 @@ function gp_schema_local_business() {
     $lng = isset($OPTIONS['longitude']) ? $OPTIONS['longitude'] : '';
     
     // Horarios
-    $hours = isset($OPTIONS['opening_hours']) ? $OPTIONS['opening_hours'] : 'Mo-Fr 08:00-18:00';
+    $hours = $OPTIONS['opening_hours'] ?? '';
     
     // Redes sociales
     $social = array();
@@ -182,18 +182,19 @@ function gp_schema_local_business() {
         'email' => $email,
         'address' => array(
             '@type' => 'PostalAddress',
-            'streetAddress' => $street,
+            'streetAddress' => $street ?: ($OPTIONS['address'] ?? ''),
             'addressLocality' => $city,
             'addressRegion' => $state,
             'postalCode' => $postal,
             'addressCountry' => $country
         ),
-        'priceRange' => '$$',
-        'currenciesAccepted' => 'COP',
-        'paymentAccepted' => 'Cash, Credit Card, Bank Transfer',
-        'openingHours' => $hours,
     );
     
+    $schema['address'] = array_filter($schema['address']);
+    if ($hours !== '') {
+        $schema['openingHours'] = $hours;
+    }
+
     // Agregar coordenadas si existen
     if ($lat && $lng) {
         $schema['geo'] = array(
@@ -232,228 +233,6 @@ function gp_schema_local_business() {
     echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
 add_action('wp_head', 'gp_schema_local_business', 3);
-
-// ============================================================================
-// 3. SCHEMA DE PRODUCTO MEJORADO CON ATRIBUTOS
-// ============================================================================
-
-/**
- * Mejorar Schema de producto con atributos, reviews y más detalles
- */
-function gp_enhanced_product_schema() {
-    if (!is_singular('product') || !function_exists('wc_get_product')) {
-        return;
-    }
-    
-    global $product, $OPTIONS;
-    
-    // Asegurar que $product sea un objeto
-    if (!is_object($product) || !is_a($product, 'WC_Product')) {
-        $product = wc_get_product(get_the_ID());
-    }
-    
-    if (!$product) {
-        return;
-    }
-    
-    $site_name = get_bloginfo('name');
-    $site_url = home_url('/');
-    $currency = isset($OPTIONS['currency_code']) ? $OPTIONS['currency_code'] : 'COP';
-    $show_prices = isset($OPTIONS['show_prices_schema']) ? $OPTIONS['show_prices_schema'] : true;
-    
-    $schema = array(
-        '@context' => 'https://schema.org',
-        '@type' => 'Product',
-        '@id' => get_permalink() . '#product',
-        'name' => $product->get_name(),
-        'description' => wp_strip_all_tags($product->get_description() ?: $product->get_short_description()),
-        'url' => get_permalink(),
-        'sku' => $product->get_sku() ?: 'GP-' . $product->get_id(),
-        'mpn' => $product->get_sku() ?: 'GP-' . $product->get_id(),
-        'brand' => array(
-            '@type' => 'Brand',
-            'name' => $site_name
-        ),
-        'manufacturer' => array(
-            '@type' => 'Organization',
-            'name' => $site_name
-        ),
-    );
-    
-    // Imagen principal
-    if (has_post_thumbnail()) {
-        $schema['image'] = array(
-            '@type' => 'ImageObject',
-            'url' => get_the_post_thumbnail_url(get_the_ID(), 'large'),
-            'width' => 800,
-            'height' => 800
-        );
-    }
-    
-    // Galería de imágenes
-    $gallery_ids = $product->get_gallery_image_ids();
-    if (!empty($gallery_ids)) {
-        $images = array();
-        if (has_post_thumbnail()) {
-            $images[] = get_the_post_thumbnail_url(get_the_ID(), 'large');
-        }
-        foreach ($gallery_ids as $img_id) {
-            $images[] = wp_get_attachment_url($img_id);
-        }
-        $schema['image'] = $images;
-    }
-    
-    // Categoría
-    $categories = get_the_terms($product->get_id(), 'product_cat');
-    if ($categories && !is_wp_error($categories)) {
-        $schema['category'] = $categories[0]->name;
-    }
-    
-    // Atributos del producto (ACF o atributos de WooCommerce)
-    $attributes = $product->get_attributes();
-    if (!empty($attributes)) {
-        $additional_properties = array();
-        foreach ($attributes as $attr_name => $attr) {
-            if (is_object($attr)) {
-                $attr_label = wc_attribute_label($attr->get_name());
-                $attr_values = $attr->get_options();
-                if (!empty($attr_values)) {
-                    $value = is_array($attr_values) ? implode(', ', $attr_values) : $attr_values;
-                    $additional_properties[] = array(
-                        '@type' => 'PropertyValue',
-                        'name' => $attr_label,
-                        'value' => $value
-                    );
-                }
-            }
-        }
-        if (!empty($additional_properties)) {
-            $schema['additionalProperty'] = $additional_properties;
-        }
-    }
-    
-    // Peso y dimensiones
-    if ($product->has_weight()) {
-        $schema['weight'] = array(
-            '@type' => 'QuantitativeValue',
-            'value' => $product->get_weight(),
-            'unitCode' => 'KGM'
-        );
-    }
-    
-    if ($product->has_dimensions()) {
-        $schema['depth'] = array(
-            '@type' => 'QuantitativeValue',
-            'value' => $product->get_length(),
-            'unitCode' => 'CMT'
-        );
-        $schema['width'] = array(
-            '@type' => 'QuantitativeValue',
-            'value' => $product->get_width(),
-            'unitCode' => 'CMT'
-        );
-        $schema['height'] = array(
-            '@type' => 'QuantitativeValue',
-            'value' => $product->get_height(),
-            'unitCode' => 'CMT'
-        );
-    }
-    
-    // Oferta/Precio
-    if ($show_prices) {
-        $offer = array(
-            '@type' => 'Offer',
-            'url' => get_permalink(),
-            'priceCurrency' => $currency,
-            'price' => $product->get_price() ?: '0',
-            'availability' => $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-            'itemCondition' => 'https://schema.org/NewCondition',
-            'seller' => array(
-                '@type' => 'Organization',
-                'name' => $site_name,
-                'url' => $site_url
-            ),
-            'priceValidUntil' => date('Y-m-d', strtotime('+1 year')),
-        );
-        
-        // Precio de oferta
-        if ($product->is_on_sale()) {
-            $offer['price'] = $product->get_sale_price();
-            $offer['priceSpecification'] = array(
-                '@type' => 'PriceSpecification',
-                'price' => $product->get_sale_price(),
-                'priceCurrency' => $currency,
-                'valueAddedTaxIncluded' => true
-            );
-        }
-        
-        // Rango de precios para productos variables
-        if ($product->is_type('variable')) {
-            $min_price = $product->get_variation_price('min');
-            $max_price = $product->get_variation_price('max');
-            if ($min_price !== $max_price) {
-                $offer['priceSpecification'] = array(
-                    '@type' => 'PriceSpecification',
-                    'minPrice' => $min_price,
-                    'maxPrice' => $max_price,
-                    'priceCurrency' => $currency
-                );
-                $offer['price'] = $min_price;
-            }
-        }
-        
-        $schema['offers'] = $offer;
-    }
-    
-    // Reviews del producto
-    $reviews = get_comments(array(
-        'post_id' => $product->get_id(),
-        'status' => 'approve',
-        'type' => 'review',
-        'number' => 10
-    ));
-    
-    if (!empty($reviews)) {
-        $review_schemas = array();
-        $total_rating = 0;
-        
-        foreach ($reviews as $review) {
-            $rating = get_comment_meta($review->comment_ID, 'rating', true);
-            if ($rating) {
-                $total_rating += intval($rating);
-                $review_schemas[] = array(
-                    '@type' => 'Review',
-                    'author' => array(
-                        '@type' => 'Person',
-                        'name' => $review->comment_author
-                    ),
-                    'datePublished' => $review->comment_date,
-                    'reviewBody' => $review->comment_content,
-                    'reviewRating' => array(
-                        '@type' => 'Rating',
-                        'ratingValue' => $rating,
-                        'bestRating' => '5',
-                        'worstRating' => '1'
-                    )
-                );
-            }
-        }
-        
-        if (!empty($review_schemas)) {
-            $schema['review'] = $review_schemas;
-            $schema['aggregateRating'] = array(
-                '@type' => 'AggregateRating',
-                'ratingValue' => round($total_rating / count($review_schemas), 1),
-                'reviewCount' => count($review_schemas),
-                'bestRating' => '5',
-                'worstRating' => '1'
-            );
-        }
-    }
-    
-    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . '</script>' . "\n";
-}
-add_action('wp_head', 'gp_enhanced_product_schema', 4);
 
 // ============================================================================
 // 4. FAQ SCHEMA PARA PÁGINAS CON PREGUNTAS FRECUENTES
@@ -654,7 +433,7 @@ function gp_product_specifications() {
     
     echo '<div class="gp-product-specs">';
     echo '<h3>' . __('Especificaciones', 'global') . '</h3>';
-    echo '<table class="gp-specs-table" itemscope itemtype="https://schema.org/Product">';
+    echo '<table class="gp-specs-table">';
     echo '<tbody>';
     
     foreach ($attributes as $attr) {
@@ -681,9 +460,9 @@ function gp_product_specifications() {
             }
             
             if ($value) {
-                echo '<tr itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue">';
-                echo '<th itemprop="name">' . esc_html($label) . '</th>';
-                echo '<td itemprop="value">' . esc_html($value) . '</td>';
+                echo '<tr>';
+                echo '<th scope="row">' . esc_html($label) . '</th>';
+                echo '<td>' . esc_html($value) . '</td>';
                 echo '</tr>';
             }
         }

@@ -20,6 +20,10 @@ if (!defined('ABSPATH')) {
  * Generar meta tags SEO dinámicos
  */
 function gp_seo_meta_tags() {
+    if (defined('WPSEO_VERSION')) {
+        return;
+    }
+
     global $post, $OPTIONS;
     
     // Variables por defecto
@@ -38,7 +42,7 @@ function gp_seo_meta_tags() {
     if (is_front_page() || is_home()) {
         $title = $site_name . ' - ' . $site_description;
         $description = $site_description;
-        $url = $site_url;
+        $url = is_front_page() ? $site_url : get_permalink((int) get_option('page_for_posts'));
         
     } elseif (is_singular('product') && function_exists('wc_get_product')) {
         // Producto WooCommerce
@@ -82,7 +86,7 @@ function gp_seo_meta_tags() {
             $image = get_the_post_thumbnail_url(get_the_ID(), 'large');
         }
         
-    } elseif (is_product_category()) {
+    } elseif (is_tax('product_cat')) {
         $term = get_queried_object();
         $title = $term->name . ' | ' . $site_name;
         $description = wp_strip_all_tags($term->description) ?: 'Productos de ' . $term->name;
@@ -103,7 +107,7 @@ function gp_seo_meta_tags() {
     } elseif (is_archive()) {
         $title = get_the_archive_title() . ' | ' . $site_name;
         $description = get_the_archive_description() ?: $site_description;
-        $url = get_post_type_archive_link(get_post_type());
+        $url = get_pagenum_link(max(1, get_query_var('paged')), false);
         
     } else {
         $title = wp_title('|', false, 'right') . $site_name;
@@ -113,10 +117,8 @@ function gp_seo_meta_tags() {
     
     // Limpiar y escapar
     $title = esc_attr(strip_tags($title));
-    $description = esc_attr(strip_tags($description));
-    if (empty($description)) {
-        $description = $site_description;
-    }
+    $description = esc_attr(wp_strip_all_tags($description ?: $site_description));
+    $url = is_wp_error($url) || !$url ? $site_url : $url;
     
     ?>
     <!-- SEO Meta Tags - Global Pacific v1.1 -->
@@ -138,9 +140,6 @@ function gp_seo_meta_tags() {
     <meta name="twitter:description" content="<?php echo $description; ?>">
     <meta name="twitter:image" content="<?php echo esc_url($image); ?>">
     
-    <!-- Canonical URL -->
-    <link rel="canonical" href="<?php echo esc_url($url); ?>">
-    
     <?php
 }
 add_action('wp_head', 'gp_seo_meta_tags', 1);
@@ -153,6 +152,10 @@ add_action('wp_head', 'gp_seo_meta_tags', 1);
  * Generar Schema.org JSON-LD
  */
 function gp_schema_json_ld() {
+    if (defined('WPSEO_VERSION')) {
+        return;
+    }
+
     global $post, $OPTIONS;
     
     $site_name = get_bloginfo('name');
@@ -219,44 +222,6 @@ function gp_schema_json_ld() {
             'about' => array('@id' => $site_url . '#organization'),
             'description' => get_bloginfo('description')
         );
-        
-    } elseif (is_singular('product') && function_exists('wc_get_product')) {
-        // Schema de Producto
-        global $product;
-        
-        // Asegurar que $product sea un objeto WC_Product
-        if (!is_object($product) || !is_a($product, 'WC_Product')) {
-            $product = wc_get_product(get_the_ID());
-        }
-        
-        if ($product && is_object($product)) {
-            $product_schema = array(
-                '@type' => 'Product',
-                '@id' => get_permalink() . '#product',
-                'name' => get_the_title(),
-                'description' => wp_strip_all_tags($product->get_short_description()),
-                'url' => get_permalink(),
-                'sku' => $product->get_sku() ?: '',
-                'brand' => array(
-                    '@type' => 'Brand',
-                    'name' => $site_name
-                ),
-                'offers' => array(
-                    '@type' => 'Offer',
-                    'url' => get_permalink(),
-                    'priceCurrency' => function_exists('get_woocommerce_currency') ? get_woocommerce_currency() : 'COP',
-                    'price' => $product->get_price() ?: '0',
-                    'availability' => $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-                    'seller' => array('@id' => $site_url . '#organization')
-                )
-            );
-            
-            if (has_post_thumbnail()) {
-                $product_schema['image'] = get_the_post_thumbnail_url(get_the_ID(), 'large');
-            }
-            
-            $schemas[] = $product_schema;
-        }
         
     } elseif (is_singular('post')) {
         // Schema de Artículo
@@ -602,8 +567,7 @@ function gp_robots_txt($output, $public) {
     $output = "User-agent: *\n";
     $output .= "Allow: /\n";
     $output .= "Disallow: /wp-admin/\n";
-    $output .= "Disallow: /wp-includes/\n";
-    $output .= "Disallow: /wp-content/plugins/\n";
+    $output .= "Allow: /wp-admin/admin-ajax.php\n";
     $output .= "Disallow: /cart/\n";
     $output .= "Disallow: /checkout/\n";
     $output .= "Disallow: /mi-cuenta/\n";
@@ -836,28 +800,27 @@ function gp_breadcrumbs() {
  * Agregar noindex a páginas específicas
  * IMPORTANTE: Solo aplica a páginas específicas, NUNCA a home o productos
  */
-function gp_noindex_pages() {
-    // NUNCA aplicar noindex a estas páginas
-    $is_shop = function_exists('is_shop') && is_shop();
-    $is_product_category = function_exists('is_product_category') && is_product_category();
-    
-    if (is_front_page() || is_home() || is_singular('product') || $is_product_category || is_singular('post') || $is_shop) {
-        return; // Salir sin agregar noindex
-    }
-    
-    // Páginas que no deben indexarse (solo estas específicas)
-    $noindex_pages = array('cart', 'checkout', 'mi-cuenta', 'facturas', 'garantias', 'devoluciones');
-    
-    if (is_page($noindex_pages) || is_search() || is_404()) {
-        echo '<meta name="robots" content="noindex, nofollow">' . "\n";
-    }
-    
-    // Paginación después de página 1
-    if (is_paged()) {
-        echo '<meta name="robots" content="noindex, follow">' . "\n";
-    }
+function gp_is_noindex_page() {
+    return is_page(array('cart', 'checkout', 'mi-cuenta', 'facturas', 'garantias', 'devoluciones'));
 }
-add_action('wp_head', 'gp_noindex_pages', 1);
+
+function gp_noindex_pages($robots) {
+    if (gp_is_noindex_page()) {
+        $robots['noindex'] = true;
+        $robots['nofollow'] = true;
+    }
+    return $robots;
+}
+add_filter('wp_robots', 'gp_noindex_pages');
+
+function gp_yoast_noindex_pages($robots) {
+    if (gp_is_noindex_page()) {
+        $robots['index'] = 'noindex';
+        $robots['follow'] = 'nofollow';
+    }
+    return $robots;
+}
+add_filter('wpseo_robots_array', 'gp_yoast_noindex_pages');
 
 // ============================================================================
 // FLUSH REWRITE RULES AL ACTIVAR (ejecutar una vez)
