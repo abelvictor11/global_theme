@@ -562,40 +562,15 @@ body.error404 #main p {
   }
 }
 
-html, body {
-  height: 100%;
-  margin: 0;
+body#body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 #page {
-  min-height: 100%;
-  margin-bottom: -290px;
-}
-@media (max-width: 1199.98px) {
-  #page {
-    min-height: 0;
-    margin-bottom: 0;
-  }
-}
-
-#footer {
-  height: 290px;
-}
-@media (max-width: 1199.98px) {
-  #footer {
-    height: auto;
-  }
-}
-
-#footer,
-#page > .push {
-  height: 290px;
-}
-@media (max-width: 1199.98px) {
-  #footer,
-#page > .push {
-    height: auto;
-  }
+  flex: 1 0 auto;
+  min-width: 0;
 }
 
 #footer {

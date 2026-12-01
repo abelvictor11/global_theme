@@ -2,7 +2,6 @@
 global $OPTIONS;
 ?>
 <?php if(is_archive() || is_single()): ?></div><?php endif; ?>
-<div class="push"></div>
 </div>
 
 <footer id="footer" class="gp-footer" itemscope itemtype="https://schema.org/LocalBusiness">
@@ -19,6 +18,7 @@ global $OPTIONS;
 					'theme_location' => 'social',
 					'menu_class'     => 'menu-social',
 					'container'      => false,
+					'fallback_cb'    => false,
 					'echo'           => false,
 				));
 				if ($social_menu): ?>

@@ -49,19 +49,18 @@ if (!empty($post_content)) {
 
 <main id="main" class="gp-home">
     <section class="gp-home-intro">
-        <div class="container">
-            <h1><?php esc_html_e('Equipos para piscinas, spas y sistemas de agua', 'global'); ?></h1>
-            <p><?php esc_html_e('Global Pacific importa y distribuye en Colombia equipos de bombeo, filtración y tratamiento de agua, además de generadores de calor para sauna y de vapor para baño turco. Ofrecemos soporte técnico para distribuidores y puntos de venta.', 'global'); ?></p>
-            <a class="btn btn-primary" href="<?php echo esc_url(home_url('/productos/')); ?>"><?php esc_html_e('Explorar el catálogo', 'global'); ?></a>
+        <div class="container gp-home-hero">
+            <div class="gp-home-hero__copy">
+                <h1><?php esc_html_e('Equipos para piscinas, spa e hidráulica', 'global'); ?></h1>
+                <p><?php esc_html_e('Importamos y distribuimos en Colombia equipos de bombeo, filtración y tratamiento de agua, además de soluciones para sauna y baño turco.', 'global'); ?></p>
+                <div class="gp-home-hero__actions">
+                    <a class="btn btn-primary" href="<?php echo esc_url(home_url('/productos/')); ?>"><?php esc_html_e('Explorar productos', 'global'); ?></a>
+                    <a class="gp-home-hero__support" href="<?php echo esc_url(home_url('/soporte-tecnico/')); ?>"><?php esc_html_e('Soporte técnico', 'global'); ?></a>
+                </div>
+            </div>
+            <img src="<?php echo esc_url(get_theme_file_uri('/img/piscinas-spas.jpg')); ?>" width="525" height="525" alt="" fetchpriority="high" class="gp-home-hero__image">
         </div>
     </section>
-
-<!-- Carousel principal de slides gestionado desde admin -->
-<?php 
-// Renderizar slides configurados en el admin de WordPress
-// Para gestionar slides: Admin > Slides Homepage
-global_render_slides_carousel(); 
-?>
 
 <!-- BLACK FRIDAY: Grid de banners de descuentos -->
 <?php if ($BLACK_FRIDAY_MODE): ?>
@@ -82,7 +81,7 @@ global_render_slides_carousel();
             <div class="col-md-4 gp-category-column">
                 <div class="card categoria-card h-100">
                     <div class="categoria-image">
-                        <img src="/wp-content/uploads/piscinas-spas.jpg" alt="Piscina y Spa" class="card-img-top" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url(get_theme_file_uri('/img/slide-1.jpg')); ?>" width="1920" height="600" alt="" class="card-img-top" loading="lazy" decoding="async">
                     </div>
                     <div class="card-body">
                         <h3 class="h4">Piscina y Spa</h3>
@@ -95,7 +94,7 @@ global_render_slides_carousel();
             <div class="col-md-4 gp-category-column">
                 <div class="card categoria-card h-100">
                     <div class="categoria-image">
-                        <img src="/wp-content/uploads/industrial.jpg" alt="Industrial" class="card-img-top" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url(get_theme_file_uri('/img/industrial.jpg')); ?>" width="525" height="525" alt="Industrial" class="card-img-top" loading="lazy" decoding="async">
                     </div>
                     <div class="card-body">
                         <h3 class="h4">Industrial</h3>
@@ -108,7 +107,7 @@ global_render_slides_carousel();
             <div class="col-md-4 gp-category-column">
                 <div class="card categoria-card h-100">
                     <div class="categoria-image">
-                        <img src="/wp-content/uploads/residencial.jpg" alt="Residencial" class="card-img-top" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url(get_theme_file_uri('/img/residencial.jpg')); ?>" width="525" height="525" alt="Residencial" class="card-img-top" loading="lazy" decoding="async">
                     </div>
                     <div class="card-body">
                         <h3 class="h4">Residencial</h3>
@@ -144,16 +143,11 @@ global_render_slides_carousel();
         <?php endforeach ?>
     </div>
 </aside>
-<?php else: ?>
-<!-- Carousel de respaldo -->
-<div id="carouselExampleControls1" class="carousel slide" data-ride="carousel">
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <img src="/wp-content/uploads/slide-sep-1.jpg" class="d-block w-100" alt="" loading="lazy">
-        </div>
-    </div>
-</div>
 <?php endif; ?>
+
+<div class="container gp-home-campaigns">
+    <?php global_render_slides_carousel(); ?>
+</div>
 
 <?php if (function_exists('wc_get_product')) : ?>
 <section id="productos">
@@ -234,15 +228,6 @@ global_render_slides_carousel();
         <?php endforeach ?>
     </div>
 </aside>
-<?php else: ?>
-<!-- Carousel de respaldo -->
-<div id="carouselExampleControls2" class="carousel slide" data-ride="carousel"> 
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <img src="/wp-content/uploads/slide-sep-2.jpg" class="d-block w-100" alt="" loading="lazy">
-        </div>
-    </div>
-</div>
 <?php endif; ?>
 
 <!-- Marcas desde bloques -->

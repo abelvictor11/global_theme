@@ -24,15 +24,6 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-<?php 
-// Preload de imagen LCP (primer slide) solo en home
-if (is_front_page()) {
-    $lcp_image = gp_get_first_slide_image();
-    if ($lcp_image) {
-        echo '<link rel="preload" as="image" href="' . esc_url($lcp_image) . '" fetchpriority="high">' . "\n";
-    }
-}
-?>
 <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:300,600&display=swap" rel="stylesheet">
 <?php wp_head(); ?>
 <script>

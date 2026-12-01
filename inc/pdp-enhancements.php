@@ -42,29 +42,20 @@ function gp_pdp_tech_specs() {
 
     if (empty($rows)) return;
     ?>
-    <div class="gp-tech-specs">
-        <h2 class="gp-tech-specs__title">Especificaciones técnicas</h2>
+    <section class="gp-tech-specs" aria-labelledby="gp-tech-specs-title">
+        <h2 id="gp-tech-specs-title" class="gp-tech-specs__title">Especificaciones técnicas</h2>
         <table class="gp-tech-specs__table"><tbody>
             <?php foreach ($rows as $k => $v): ?>
             <tr><th scope="row"><?php echo esc_html($k); ?></th><td><?php echo $v; ?></td></tr>
             <?php endforeach; ?>
         </tbody></table>
-    </div>
-    <style>
-    .gp-tech-specs{margin:16px 0 10px;}
-    .gp-tech-specs__title{font-size:1.05rem;color:#0b3d5c;margin:0 0 8px;font-weight:700;}
-    .gp-tech-specs__table{width:100%;border-collapse:collapse;font-size:.95rem;}
-    .gp-tech-specs__table th,.gp-tech-specs__table td{text-align:left;padding:8px 10px;border-bottom:1px solid #e9eef3;vertical-align:top;}
-    .gp-tech-specs__table th{color:#54657a;font-weight:600;width:44%;}
-    .gp-tech-specs__table td{color:#1a2b3c;}
-    .gp-tech-specs__table tr:nth-child(even) th,.gp-tech-specs__table tr:nth-child(even) td{background:#f7f9fb;}
-    </style>
+    </section>
     <?php
 }
-add_action('woocommerce_single_product_summary', 'gp_pdp_tech_specs', 36);
+add_action('woocommerce_after_single_product_summary', 'gp_pdp_tech_specs', 8);
 
 // Evitar tabla de especificaciones DUPLICADA: el tema ya registra gp_product_specifications
-// más abajo; usamos gp_pdp_tech_specs (mejor ubicada, en el resumen) como única.
+// como respaldo; la ficha utiliza gp_pdp_tech_specs.
 remove_action('woocommerce_after_single_product_summary', 'gp_product_specifications', 25);
 
 /**
@@ -102,7 +93,7 @@ add_action('wp_enqueue_scripts', function () {
     if (\$rel.children('li').length < 2) return;
     \$rel.slick({
       infinite:true, slidesToShow:4, slidesToScroll:1,
-      arrows:true, dots:true, autoplay:true, autoplaySpeed:3500, pauseOnHover:true,
+      arrows:true, dots:true, autoplay:false,
       responsive:[
         {breakpoint:1200,settings:{slidesToShow:3}},
         {breakpoint:992,settings:{slidesToShow:3}},
