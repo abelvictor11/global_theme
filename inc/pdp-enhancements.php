@@ -106,6 +106,11 @@ add_action('wp_enqueue_scripts', function () {
         {breakpoint:480,settings:{slidesToShow:1}}
       ]
     });
+    // Recalcular altura/posición cuando las imágenes terminen de cargar.
+    function gpRefresh(){ try { \$rel.slick('setPosition'); } catch(e){} }
+    \$(window).on('load', gpRefresh);
+    \$rel.find('img').each(function(){ if(this.complete){ gpRefresh(); } else { \$(this).on('load', gpRefresh); } });
+    setTimeout(gpRefresh, 600); setTimeout(gpRefresh, 1500); setTimeout(gpRefresh, 3000);
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', gpInitRelated); }
   else { gpInitRelated(); }
