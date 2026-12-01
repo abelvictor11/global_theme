@@ -149,7 +149,7 @@ function global_scripts() {
     wp_enqueue_style( 'global-fontello', get_template_directory_uri() . '/fontello/css/fontello.css');
     wp_enqueue_style( 'global-bootstrap', get_template_directory_uri() . '/css/bootstrap.css');
     wp_enqueue_style( 'global-style-main', get_template_directory_uri() . '/css/style.css');
-    wp_enqueue_style( 'gp-tokens', get_template_directory_uri() . '/css/gp-tokens.css', array('global-style-main'), null );
+    wp_enqueue_style( 'gp-tokens', get_template_directory_uri() . '/css/gp-tokens.css', array('global-style-main'), filemtime( get_template_directory() . '/css/gp-tokens.css' ) );
     $is_min = LOCALHOST ? '' : '.min';
     
 	wp_enqueue_script( 'global-libs', get_template_directory_uri() . '/js/libs'.$is_min.'.js', array('jquery'), '20150820', true );
