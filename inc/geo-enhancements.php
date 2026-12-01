@@ -76,9 +76,13 @@ function gp_geo_render_faq() {
     $faqs = gp_geo_faqs();
     if (empty($faqs)) return;
     ?>
-    <section id="preguntas-frecuentes" class="py-5">
-        <div class="container">
-            <header class="text-center mb-4"><h2 class="h2">Preguntas frecuentes</h2></header>
+    <section id="preguntas-frecuentes" aria-labelledby="gp-faq-title">
+        <div class="container gp-faq-layout">
+            <div class="gp-faq-intro">
+                <h2 id="gp-faq-title" class="h2"><?php esc_html_e('Preguntas frecuentes', 'global'); ?></h2>
+                <p><?php esc_html_e('Conoce nuestras líneas de productos, cómo trabajamos con distribuidores y cómo solicitar una cotización.', 'global'); ?></p>
+                <a class="gp-faq-contact" href="<?php echo esc_url(home_url('/contacto/')); ?>"><?php esc_html_e('Habla con nuestro equipo', 'global'); ?></a>
+            </div>
             <div class="gp-faq">
                 <?php foreach ($faqs as $i => $f): ?>
                     <details class="gp-faq-item"<?php echo $i === 0 ? ' open' : ''; ?>>
@@ -89,14 +93,5 @@ function gp_geo_render_faq() {
             </div>
         </div>
     </section>
-    <style>
-    #preguntas-frecuentes .gp-faq{max-width:840px;margin:0 auto;}
-    #preguntas-frecuentes .gp-faq-item{border:1px solid #e3e8ee;border-radius:8px;margin-bottom:10px;padding:14px 18px;background:#fff;}
-    #preguntas-frecuentes .gp-faq-q{font-weight:600;cursor:pointer;list-style:none;color:#0b3d5c;}
-    #preguntas-frecuentes .gp-faq-q::-webkit-details-marker{display:none;}
-    #preguntas-frecuentes .gp-faq-q::after{content:"+";float:right;color:#0b3d5c;font-weight:700;font-size:1.2em;line-height:1;}
-    #preguntas-frecuentes details[open] .gp-faq-q::after{content:"\2013";}
-    #preguntas-frecuentes .gp-faq-a{margin-top:10px;color:#333;line-height:1.6;}
-    </style>
     <?php
 }

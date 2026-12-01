@@ -178,12 +178,12 @@ if (!empty($post_content)) {
         
         if ($products_query->have_posts()) :
         ?>
-            <div class="gp-product-carousel" data-product-carousel>
-                <div class="gp-product-carousel__controls" hidden>
+            <div class="gp-product-carousel" data-gp-carousel>
+                <div class="gp-carousel__controls" hidden>
                     <button class="gp-disclosure" type="button" data-previous aria-controls="gp-new-products" aria-label="<?php esc_attr_e('Productos anteriores', 'global'); ?>"><span aria-hidden="true">←</span></button>
                     <button class="gp-disclosure" type="button" data-next aria-controls="gp-new-products" aria-label="<?php esc_attr_e('Siguientes productos', 'global'); ?>"><span aria-hidden="true">→</span></button>
                 </div>
-                <div class="gp-product-grid" id="gp-new-products" tabindex="0" role="region" aria-labelledby="gp-new-products-title">
+                <div class="gp-product-grid" id="gp-new-products" data-gp-carousel-track tabindex="0" role="region" aria-labelledby="gp-new-products-title">
                     <?php while ($products_query->have_posts()) : $products_query->the_post(); ?>
                         <?php
                         $card_product = wc_get_product(get_the_ID());
@@ -280,36 +280,42 @@ if (!empty($post_content)) {
 </section>    
 <?php endif; ?>
 
-<section id="soporte-tecnico">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <header><h2 class="h2">Soporte Técnico</h2></header>
+<section id="soporte-tecnico" aria-labelledby="gp-support-title">
+    <div class="container gp-support">
+        <div class="gp-support__content">
+            <h2 id="gp-support-title" class="h2"><?php esc_html_e('Soporte técnico', 'global'); ?></h2>
+            <p><?php esc_html_e('Te ayudamos a resolver dudas sobre tus equipos, coordinar reparaciones y capacitar a tu equipo.', 'global'); ?></p>
+            <ul class="gp-support__services">
+                <li><?php esc_html_e('Asesoría técnica', 'global'); ?></li>
+                <li><?php esc_html_e('Consultas sobre tus equipos', 'global'); ?></li>
+                <li><?php esc_html_e('Reparación de equipos', 'global'); ?></li>
+                <li><?php esc_html_e('Cursos para tu empresa', 'global'); ?></li>
+            </ul>
+            <div class="gp-support__actions">
+                <a class="btn btn-outline-primary" href="<?php echo esc_url(home_url('/soporte-tecnico/')); ?>"><?php esc_html_e('Consultar soporte técnico', 'global'); ?></a>
+                <a class="gp-support__phone" href="tel:+573148893678">314 889 3678</a>
             </div>
         </div>
-        <div class="row" style="align-items: center;">
-            <div class="col-lg-4"><a href="<?php echo esc_url(home_url('/soporte-tecnico/')); ?>"><img src="https://globalpacificsas.com/wp-content/uploads/LOGO-SO.png" class="img-fluid rounded-start" alt="Soporte Técnico"></a></div>
-            <div class="col-lg-8">
-                <ul class="soporte">
-                    <li>Asesoría</li>
-                    <li>Soluciones de inquietudes</li>
-                    <li>Reparación de equipos</li>
-                    <li>Cursos personalizados para tu empresa</li>
-                </ul>
-                <a class="btn btn-outline-primary" href="<?php echo esc_url(home_url('/soporte-tecnico/')); ?>"><?php esc_html_e('Consultar soporte técnico', 'global'); ?></a>
-            </div>
+        <div class="gp-support__visual">
+            <img src="https://globalpacificsas.com/wp-content/uploads/LOGO-SO.png" alt="" loading="lazy" decoding="async">
         </div>
     </div>
 </section>
 
-<?php if( $blog->have_posts() ): ?>
-<section id="blog">
-    <div class="container">
-        <header><h2 class="h2">De Interés</h2></header>
-        <div class="card-deck">
-            <?php while( $blog->have_posts() ): $blog->the_post(); ?>
-                <?php get_template_part('template/excerpt', 'post') ?>
-            <?php endwhile ?>
+<?php if ($blog->have_posts()): ?>
+<section id="blog" aria-labelledby="gp-interest-title">
+    <div class="container" data-gp-carousel>
+        <header class="gp-interest__header">
+            <h2 id="gp-interest-title" class="h2"><?php esc_html_e('De interés', 'global'); ?></h2>
+            <div class="gp-carousel__controls" hidden>
+                <button class="gp-disclosure" type="button" data-previous aria-controls="gp-interest-posts" aria-label="<?php esc_attr_e('Artículo anterior', 'global'); ?>"><span aria-hidden="true">←</span></button>
+                <button class="gp-disclosure" type="button" data-next aria-controls="gp-interest-posts" aria-label="<?php esc_attr_e('Siguiente artículo', 'global'); ?>"><span aria-hidden="true">→</span></button>
+            </div>
+        </header>
+        <div class="gp-interest__track" id="gp-interest-posts" data-gp-carousel-track role="region" aria-labelledby="gp-interest-title">
+            <?php while ($blog->have_posts()): $blog->the_post(); ?>
+                <?php get_template_part('template/excerpt', 'post'); ?>
+            <?php endwhile; ?>
         </div>
     </div>
 </section>

@@ -1,6 +1,6 @@
-document.querySelectorAll('[data-product-carousel]').forEach((carousel) => {
-    const track = carousel.querySelector('.gp-product-grid');
-    const controls = carousel.querySelector('.gp-product-carousel__controls');
+document.querySelectorAll('[data-gp-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('[data-gp-carousel-track]');
+    const controls = carousel.querySelector('.gp-carousel__controls');
     const previous = controls.querySelector('[data-previous]');
     const next = controls.querySelector('[data-next]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,6 +8,7 @@ document.querySelectorAll('[data-product-carousel]').forEach((carousel) => {
     function syncControls() {
         const max = track.scrollWidth - track.clientWidth;
         controls.hidden = max <= 2;
+        track.tabIndex = controls.hidden ? -1 : 0;
         previous.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
         next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 2));
     }
