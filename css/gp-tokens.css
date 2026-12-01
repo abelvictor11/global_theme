@@ -787,7 +787,8 @@ body.woocommerce.archive .woocommerce-result-count {
 }
 
 body.single-product .related.products ul.products,
-body.woocommerce.archive ul.products {
+body.woocommerce.archive ul.products,
+body.search ul.gp-search-results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.75rem, 2vw, 1.25rem);
@@ -809,6 +810,7 @@ body.single-product .related.products ul.products > li {
 }
 
 body.woocommerce ul.products > li > a.woocommerce-loop-product__link,
+body.search .gp-search-results > li > a.woocommerce-loop-product__link,
 body.single-product .related.products ul.products > li > a {
   border: 1px solid var(--gp-linea);
   border-radius: .75rem;
@@ -817,12 +819,14 @@ body.single-product .related.products ul.products > li > a {
 }
 
 body.woocommerce ul.products > li > a.woocommerce-loop-product__link:hover,
+body.search .gp-search-results > li > a.woocommerce-loop-product__link:hover,
 body.single-product .related.products ul.products > li > a:hover {
   border-color: var(--gp-agua-600);
   text-decoration: underline;
 }
 
-body.woocommerce ul.products > li > a .woocommerce-loop-product__title {
+body.woocommerce ul.products > li > a .woocommerce-loop-product__title,
+body.search .gp-search-results > li > a .woocommerce-loop-product__title {
   color: var(--gp-profundo);
   font-size: clamp(.875rem, 1.5vw, 1rem);
   font-weight: 650;
@@ -860,22 +864,36 @@ body.page-contacto #main {
   padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-body.search #main .posts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
+body.search #main > .container {
+  max-width: var(--gp-container);
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
+body.search #main h1 { overflow-wrap: anywhere; }
+
 :is(.gp-home, #main) .card-deck .card,
-body.search #main .posts .card {
+body.search .gp-search-results .gp-search-result > .card {
   border: 1px solid var(--gp-linea);
   border-radius: .75rem;
-  box-shadow: none;
+  box-shadow: none !important;
   overflow: hidden;
   color: var(--gp-profundo);
 }
+
+body.search .gp-search-result .card .img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+body.search .gp-search-result .card-title {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+body.search .gp-search-result .card-text { overflow-wrap: anywhere; }
 
 body.page-contacto #main .form-control {
   border: 1px solid #a9bdca;
@@ -918,7 +936,8 @@ body.page-contacto #main .form-control::placeholder { color: var(--gp-text-muted
   }
   body.woocommerce.archive #page > .container #primary { order: 0; }
   body.single-product .related.products ul.products,
-  body.woocommerce.archive ul.products {
+  body.woocommerce.archive ul.products,
+  body.search ul.gp-search-results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1081,6 +1100,8 @@ body.woocommerce.archive .gp-catalog-sidebar#secondary {
 
 .gp-catalog-sidebar .gp-category-toggle { flex: 0 0 44px; }
 
+body.search #page ul.gp-search-results::before,
+body.search #page ul.gp-search-results::after,
 body.woocommerce.archive #page ul.products::before,
 body.woocommerce.archive #page ul.products::after,
 body.single-product #page .related.products ul.products::before,
@@ -1089,6 +1110,7 @@ body.single-product #page .related.products ul.products::after {
   display: none;
 }
 
+body.search #page ul.gp-search-results > li,
 body.woocommerce.archive #page ul.products > li.product,
 body.single-product #page .related.products ul.products > li.product {
   width: auto;
@@ -1100,6 +1122,7 @@ body.single-product #page .related.products ul.products > li.product {
   padding: 0;
 }
 
+body.search #page ul.gp-search-results > li.product > a.woocommerce-loop-product__link,
 body.woocommerce.archive #page ul.products > li.product > a.woocommerce-loop-product__link,
 body.single-product #page .related.products ul.products > li.product > a.woocommerce-loop-product__link {
   display: block;
