@@ -83,23 +83,33 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('gp-slick-theme', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css', array(), '1.8.1');
     wp_enqueue_script('gp-slick-js', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js', array('jquery'), '1.8.1', true);
 
+    // Init resiliente: espera a que Slick esté disponible (async-javascript puede diferir su carga).
     $js = <<<JS
-jQuery(function($){
-  var \$rel = $('.related.products ul.products, section.related ul.products').first();
-  if (!\$rel.length || typeof $.fn.slick === 'undefined') return;
-  if (\$rel.hasClass('slick-initialized')) return;
-  if (\$rel.children('li').length < 2) return;
-  \$rel.slick({
-    infinite:true, slidesToShow:4, slidesToScroll:1,
-    arrows:true, dots:true, autoplay:true, autoplaySpeed:3500, pauseOnHover:true,
-    responsive:[
-      {breakpoint:1200,settings:{slidesToShow:3}},
-      {breakpoint:992,settings:{slidesToShow:3}},
-      {breakpoint:768,settings:{slidesToShow:2}},
-      {breakpoint:480,settings:{slidesToShow:1}}
-    ]
-  });
-});
+(function(){
+  var tries = 0;
+  function gpInitRelated(){
+    if (!(window.jQuery && window.jQuery.fn && window.jQuery.fn.slick)) {
+      if (tries++ < 100) { return setTimeout(gpInitRelated, 100); } return;
+    }
+    var \$ = window.jQuery;
+    var \$rel = \$('.related.products ul.products, section.related ul.products').first();
+    if (!\$rel.length) { if (tries++ < 100) { return setTimeout(gpInitRelated, 100); } return; }
+    if (\$rel.hasClass('slick-initialized')) return;
+    if (\$rel.children('li').length < 2) return;
+    \$rel.slick({
+      infinite:true, slidesToShow:4, slidesToScroll:1,
+      arrows:true, dots:true, autoplay:true, autoplaySpeed:3500, pauseOnHover:true,
+      responsive:[
+        {breakpoint:1200,settings:{slidesToShow:3}},
+        {breakpoint:992,settings:{slidesToShow:3}},
+        {breakpoint:768,settings:{slidesToShow:2}},
+        {breakpoint:480,settings:{slidesToShow:1}}
+      ]
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', gpInitRelated); }
+  else { gpInitRelated(); }
+})();
 JS;
     wp_add_inline_script('gp-slick-js', $js);
 
