@@ -48,15 +48,17 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 		<header id="header" class="gp-masthead">
 			<div class="gp-masthead__utility">
 				<div class="container gp-masthead__utility-inner">
-					<?php if (!empty($OPTIONS['phone'])): ?>
-						<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $OPTIONS['phone'])); ?>"><?php echo esc_html($OPTIONS['phone']); ?></a>
-					<?php endif; ?>
 					<?php if (!empty($OPTIONS['address'])): ?>
-						<span><?php echo esc_html($OPTIONS['address']); ?></span>
+						<span class="gp-masthead__address"><i class="icon-location" aria-hidden="true"></i><?php echo esc_html($OPTIONS['address']); ?></span>
 					<?php endif; ?>
-					<?php if (!empty($OPTIONS['email'])): ?>
-						<a href="mailto:<?php echo esc_attr($OPTIONS['email']); ?>"><?php echo esc_html($OPTIONS['email']); ?></a>
-					<?php endif; ?>
+					<div class="gp-masthead__contact">
+						<?php if (!empty($OPTIONS['phone'])): ?>
+							<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $OPTIONS['phone'])); ?>"><i class="icon-phone" aria-hidden="true"></i><span><?php echo esc_html($OPTIONS['phone']); ?></span></a>
+						<?php endif; ?>
+						<?php if (!empty($OPTIONS['email'])): ?>
+							<a href="mailto:<?php echo esc_attr($OPTIONS['email']); ?>"><i class="icon-mail" aria-hidden="true"></i><span><?php echo esc_html($OPTIONS['email']); ?></span></a>
+						<?php endif; ?>
+					</div>
 				</div>
 			</div>
 			<div class="container gp-masthead__inner">
