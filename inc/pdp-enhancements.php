@@ -113,11 +113,12 @@ add_action('wp_enqueue_scripts', function () {
 JS;
     wp_add_inline_script('gp-slick-js', $js);
 
-    // No forzar el ancho de los slides: Slick lo asigna inline. Solo quitar floats y limitar la imagen.
+    // Dejar que Slick controle float y width de los slides. Solo quitar el margen de grid
+    // de WooCommerce, añadir separación interna y limitar la imagen al ancho del slide.
     $css = <<<CSS
 .related.products ul.products.slick-slider{display:block;margin:0;}
 .related.products ul.products .slick-list{overflow:hidden;}
-.related.products ul.products li.product{float:none!important;margin:0!important;box-sizing:border-box;padding:0 10px;}
+.related.products ul.products li.product{margin:0!important;box-sizing:border-box;padding:0 10px;}
 .related.products ul.products li.product img{width:100%!important;height:auto!important;}
 .related.products .slick-prev,.related.products .slick-next{z-index:3;width:36px;height:36px;}
 .related.products .slick-prev{left:-6px;} .related.products .slick-next{right:-6px;}
