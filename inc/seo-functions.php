@@ -655,9 +655,6 @@ add_filter('wp_resource_hints', 'gp_resource_hints', 10, 2);
  * Agregar preload para recursos críticos
  */
 function gp_preload_resources() {
-    // Preload de fuente principal
-    echo '<link rel="preload" href="https://fonts.googleapis.com/css?family=Josefin+Sans:300,600&display=swap" as="style">' . "\n";
-    
     // Preload del logo
     echo '<link rel="preload" href="' . get_template_directory_uri() . '/img/logo.png" as="image">' . "\n";
 }

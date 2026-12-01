@@ -39,7 +39,7 @@
 /* Cabecera, portada, ficha y pie comparten el mismo ancho de lectura. */
 :root {
   --gp-text-muted: #43576a;
-  --gp-ui-font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --gp-ui-font: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 #header,
@@ -71,7 +71,7 @@ body.single-product #page > .container,
 
 .gp-home-hero__copy h1 {
   color: var(--gp-profundo-900);
-  font-family: "Josefin Sans", var(--gp-ui-font);
+  font-family: var(--gp-ui-font);
   font-size: clamp(2.45rem, 4.5vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -.035em;
@@ -120,7 +120,7 @@ body.single-product #page > .container,
 }
 
 body.home .gp-home .h2 {
-  font-family: "Josefin Sans", var(--gp-ui-font);
+  font-family: var(--gp-ui-font);
   font-weight: 600;
   letter-spacing: -.025em;
 }
@@ -210,7 +210,7 @@ body.single-product #main > .product > .summary {
 
 body.single-product #main > .product .summary .entry-title {
   margin: 0 0 .875rem;
-  font-family: "Josefin Sans", var(--gp-ui-font);
+  font-family: var(--gp-ui-font);
   font-size: clamp(2rem, 3.4vw, 3.4rem);
   font-weight: 600;
   line-height: 1.08;
@@ -730,7 +730,7 @@ body.woocommerce.archive #page > .container #main {
 
 body.woocommerce.archive .woocommerce-products-header { text-align: start; }
 body.woocommerce.archive .woocommerce-products-header .page-title {
-  font-family: "Josefin Sans", var(--gp-ui-font);
+  font-family: var(--gp-ui-font);
   color: var(--gp-profundo-900);
   font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.1;
@@ -1061,4 +1061,9 @@ body.single-product #page .related.products ul.products > li.product > a.woocomm
 
 @media (max-width: 959px) {
   .gp-product-grid { grid-auto-columns: calc((100% - var(--gp-card-gap)) / 2); }
+}
+
+
+body#body :is(button, input, select, textarea) {
+  font-family: var(--gp-ui-font);
 }

@@ -11,7 +11,7 @@ function gp_critical_css() {
     <style id="critical-css">
     /* Reset mínimo */
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;font-family:'Josefin Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem;line-height:1.5;color:#212529;background:#fff}
+    body{margin:0;font-family:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem;line-height:1.5;color:#212529;background:#fff}
     img{max-width:100%;height:auto;vertical-align:middle}
     a{color:#007bff;text-decoration:none}
     
@@ -72,12 +72,3 @@ function gp_image_loaded_script() {
     <?php
 }
 add_action('wp_footer', 'gp_image_loaded_script', 5);
-
-/**
- * Precargar fuentes críticas
- */
-function gp_preload_fonts() {
-    // Preload de la fuente principal
-    echo '<link rel="preload" href="https://fonts.gstatic.com/s/josefinsans/v25/Qw3PZQNVED7rKGKxtqIqX5E-AVSJrOCfjY46_DjQXME.woff2" as="font" type="font/woff2" crossorigin>' . "\n";
-}
-add_action('wp_head', 'gp_preload_fonts', 2);
