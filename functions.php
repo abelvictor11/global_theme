@@ -716,11 +716,11 @@ add_action('woocommerce_before_main_content', 'custom_woocommerce_sidebar', 5);
 // Evita la miga de pan DUPLICADA en el PDP.
 remove_action('woocommerce_before_main_content', 'woocommerce_breadcrumb', 20);
 add_action('woocommerce_before_main_content', function () {
-    // En el PDP ya se imprime desde content-single-product.php; aquí solo para archivos/categorías.
-    if (!is_product() && function_exists('gp_breadcrumbs')) {
+    // La miga de catálogo ocupa la primera fila, antes de la barra lateral y del listado.
+    if ((is_shop() || is_product_taxonomy()) && function_exists('gp_breadcrumbs')) {
         gp_breadcrumbs();
     }
-}, 20);
+}, 3);
 
 add_action('woocommerce_before_shop_loop', function () {
     if (is_shop() || is_product_taxonomy()) {
