@@ -73,47 +73,45 @@ add_filter('woocommerce_output_related_products_args', function ($args) {
 });
 
 /**
- * Cargar Slick solo en páginas de producto.
+ * Cargar Slick solo en páginas de producto e inicializar el carousel de relacionados.
+ * El init se adjunta AL script de Slick (wp_add_inline_script) para garantizar el orden.
  */
 add_action('wp_enqueue_scripts', function () {
     if (!function_exists('is_product') || !is_product()) return;
+
     wp_enqueue_style('gp-slick-css', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css', array(), '1.8.1');
     wp_enqueue_style('gp-slick-theme', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css', array(), '1.8.1');
     wp_enqueue_script('gp-slick-js', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js', array('jquery'), '1.8.1', true);
-}, 20);
 
-/**
- * Inicializar el carousel de relacionados.
- */
-add_action('wp_footer', function () {
-    if (!function_exists('is_product') || !is_product()) return;
-    ?>
-    <script>
-    jQuery(function ($) {
-        var $rel = $('.related.products ul.products, section.related ul.products, .upsells.products ul.products').first();
-        if (!$rel.length || typeof $.fn.slick === 'undefined') return;
-        if ($rel.children('li').length < 2) return;
-        $rel.slick({
-            infinite: true, slidesToShow: 4, slidesToScroll: 1,
-            arrows: true, dots: true, autoplay: true, autoplaySpeed: 3500, pauseOnHover: true,
-            responsive: [
-                { breakpoint: 1200, settings: { slidesToShow: 3 } },
-                { breakpoint: 992,  settings: { slidesToShow: 3 } },
-                { breakpoint: 768,  settings: { slidesToShow: 2 } },
-                { breakpoint: 480,  settings: { slidesToShow: 1 } }
-            ]
-        });
-    });
-    </script>
-    <style>
-    .related.products ul.products.slick-slider{display:block;margin:0;}
-    .related.products ul.products .slick-slide{padding:0 10px;height:auto;}
-    .related.products ul.products .slick-slide > li,
-    .related.products ul.products li.product{width:auto!important;margin:0!important;float:none!important;}
-    .related.products .slick-prev,.related.products .slick-next{z-index:3;width:36px;height:36px;}
-    .related.products .slick-prev{left:-6px;} .related.products .slick-next{right:-6px;}
-    .related.products .slick-prev:before,.related.products .slick-next:before{color:#0b3d5c;font-size:30px;opacity:.85;}
-    .related.products .slick-dots li button:before{color:#0b3d5c;font-size:9px;}
-    </style>
-    <?php
-}, 99);
+    $js = <<<JS
+jQuery(function($){
+  var \$rel = $('.related.products ul.products, section.related ul.products').first();
+  if (!\$rel.length || typeof $.fn.slick === 'undefined') return;
+  if (\$rel.hasClass('slick-initialized')) return;
+  if (\$rel.children('li').length < 2) return;
+  \$rel.slick({
+    infinite:true, slidesToShow:4, slidesToScroll:1,
+    arrows:true, dots:true, autoplay:true, autoplaySpeed:3500, pauseOnHover:true,
+    responsive:[
+      {breakpoint:1200,settings:{slidesToShow:3}},
+      {breakpoint:992,settings:{slidesToShow:3}},
+      {breakpoint:768,settings:{slidesToShow:2}},
+      {breakpoint:480,settings:{slidesToShow:1}}
+    ]
+  });
+});
+JS;
+    wp_add_inline_script('gp-slick-js', $js);
+
+    $css = <<<CSS
+.related.products ul.products.slick-slider{display:block;margin:0;}
+.related.products ul.products .slick-slide{padding:0 10px;height:auto;}
+.related.products ul.products .slick-slide > li,
+.related.products ul.products li.product{width:auto!important;margin:0!important;float:none!important;}
+.related.products .slick-prev,.related.products .slick-next{z-index:3;width:36px;height:36px;}
+.related.products .slick-prev{left:-6px;} .related.products .slick-next{right:-6px;}
+.related.products .slick-prev:before,.related.products .slick-next:before{color:#0b3d5c;font-size:30px;opacity:.85;}
+.related.products .slick-dots li button:before{color:#0b3d5c;font-size:9px;}
+CSS;
+    wp_add_inline_style('gp-slick-theme', $css);
+}, 20);
