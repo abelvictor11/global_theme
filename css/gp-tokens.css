@@ -101,7 +101,9 @@
 /* Neutralizar el estilo horizontal del menú de footer previo → lista vertical */
 #footer.gp-footer .nav-main { margin: 0; padding: 0; border: 0; }
 #footer.gp-footer .nav-main::before,
-#footer.gp-footer .nav-main::after { display: none !important; content: none !important; }
+#footer.gp-footer .nav-main::after,
+#footer.gp-footer .menu-footer::before,
+#footer.gp-footer .menu-footer::after { display: none !important; content: none !important; }
 #footer.gp-footer .menu-footer {
 	margin: 0; padding: 0; border: 0; list-style: none;
 	display: flex; flex-direction: column; gap: var(--gp-space-2);
