@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Global Pacific — Design tokens + componentes sistematizados
+   Identidad: "ingeniería del agua" — azul profundo + acento agua, escala 8px.
+   Añadido 2026-12. No depende de librerías externas.
+   ========================================================================== */
+
+:root {
+  /* Paleta de marca (agua) */
+  --gp-profundo: #0B3D5C;      /* navy base */
+  --gp-profundo-900: #082E45;  /* navy oscuro */
+  --gp-agua: #1796C0;          /* cian — enlaces / interacción */
+  --gp-agua-600: #127B9F;
+  --gp-espuma: #F4F8FB;        /* superficie fría casi-blanca (no crema) */
+  --gp-tinta: #15232F;         /* texto principal */
+  --gp-linea: #E3EAF0;         /* bordes / divisores */
+  --gp-cta: #0E8F6E;           /* verde-teal para acciones de compra */
+  --gp-cta-600: #0B7458;
+
+  /* Espaciado — escala estricta de 8px */
+  --gp-space-1: 4px;  --gp-space-2: 8px;  --gp-space-3: 16px; --gp-space-4: 24px;
+  --gp-space-5: 32px; --gp-space-6: 48px; --gp-space-7: 64px; --gp-space-8: 80px;
+
+  /* Ritmo vertical de sección */
+  --gp-section-y: 72px;
+
+  /* Escala tipográfica */
+  --gp-fs-xs: 14px; --gp-fs-sm: 16px; --gp-fs-md: 20px;
+  --gp-fs-lg: 24px; --gp-fs-xl: 32px; --gp-fs-2xl: 48px;
+
+  /* Radios y contenedor */
+  --gp-radius: 10px;
+  --gp-container: 1200px;
+}
+
+@media (max-width: 768px) {
+  :root { --gp-section-y: 40px; }
+}
+
+/* ==========================================================================
+   FOOTER — columnas, alineación izquierda, enlazado interno (SEO)
+   ========================================================================== */
+
+#footer.gp-footer {
+  background: var(--gp-profundo);
+  color: #cfe0ec;
+  padding: var(--gp-section-y) 0 var(--gp-space-4);
+  text-align: left;
+}
+#footer.gp-footer .container { max-width: var(--gp-container); }
+
+.gp-footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+  gap: var(--gp-space-6);
+  align-items: start;
+}
+
+.gp-footer__title {
+  font-size: var(--gp-fs-sm);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 var(--gp-space-3);
+}
+
+.gp-footer a { color: #cfe0ec; text-decoration: none; transition: color .15s ease; }
+.gp-footer a:hover { color: var(--gp-agua); }
+
+.gp-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gp-space-2); }
+.gp-footer__links a { line-height: 1.4; }
+
+.gp-footer__brand-name { font-size: var(--gp-fs-lg); color: #fff; margin: 0; font-weight: 700; }
+.gp-footer__brand-text { color: #a9c1d2; line-height: 1.6; margin: var(--gp-space-3) 0 var(--gp-space-4); max-width: 38ch; }
+
+.gp-footer__social { display: flex; gap: var(--gp-space-3); }
+.gp-footer__social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.08); color: #fff; font-size: 18px;
+}
+.gp-footer__social a:hover { background: var(--gp-agua); color: #fff; }
+
+.gp-footer__contact { display: flex; flex-direction: column; gap: var(--gp-space-3); color: #cfe0ec; line-height: 1.5; }
+.gp-footer__contact span { display: flex; gap: var(--gp-space-2); align-items: flex-start; }
+.gp-footer__contact i { color: var(--gp-agua); margin-top: 3px; flex: 0 0 auto; }
+
+.gp-footer__reviews { margin-top: var(--gp-space-4); }
+.gp-footer__reviews .gp-google-reviews a { color: #cfe0ec; }
+.gp-footer__reviews .gp-reviews-stars { color: #ffc83d; }
+
+.gp-footer__bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  margin-top: var(--gp-space-6);
+  padding-top: var(--gp-space-4);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--gp-space-3); flex-wrap: wrap;
+  color: #8fa9bb; font-size: var(--gp-fs-xs);
+}
+.gp-footer__bottom em { font-style: normal; }
+.gp-footer__bottom .optimus { margin: 0; }
+
+/* Reset de estilos previos del footer que puedan interferir */
+#footer.gp-footer .nav-main,
+#footer.gp-footer .menu-social { margin: 0; padding: 0; }
+#footer.gp-footer .menu-social { list-style: none; display: flex; gap: var(--gp-space-3); }
+
+@media (max-width: 992px) {
+  .gp-footer__grid { grid-template-columns: 1fr 1fr; gap: var(--gp-space-5); }
+}
+@media (max-width: 560px) {
+  .gp-footer__grid { grid-template-columns: 1fr; gap: var(--gp-space-5); }
+}
