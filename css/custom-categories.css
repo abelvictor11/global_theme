@@ -1,0 +1,185 @@
+/* Estilos para el acorde車n de categor赤as */
+.custom-categories-accordion {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.custom-categories-accordion li {
+    margin-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.custom-categories-accordion .category-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+}
+
+.custom-categories-accordion .category-link a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.custom-categories-accordion .category-logo {
+    max-width: 30px;
+    height: auto;
+    margin-right: 10px;
+}
+
+.custom-categories-accordion .category-name {
+    color: #333;
+    font-weight: 600;
+}
+
+.custom-categories-accordion .toggle {
+    cursor: pointer;
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.custom-categories-accordion .toggle .dashicons {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #666;
+    transition: transform 0.3s ease;
+}
+
+.custom-categories-accordion .toggle.active .dashicons {
+    transform: rotate(180deg);
+}
+
+.custom-categories-accordion .children {
+    list-style: none;
+    padding-left: 40px;
+    margin: 0;
+}
+
+.custom-categories-accordion .children li {
+    border-bottom: none;
+    padding: 5px 0;
+}
+
+.custom-categories-accordion .children a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.custom-categories-accordion .children a:hover {
+    color: #000;
+}
+
+/* Estilos para el sidebar de WooCommerce */
+#secondary.widget-area {
+    width: 30%;
+    float: left;
+    padding-right: 20px;
+}
+
+@media (max-width: 768px) {
+    #secondary.widget-area {
+        width: 100%;
+        float: none;
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+}
+
+/* Asegurar que los logos se muestren */
+.widget_custom_categories_widget .category-logo {
+    display: inline-block !important;
+    max-width: 30px !important;
+    height: auto !important;
+}
+
+.simple-categories-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.simple-categories-list .category-item {
+    margin-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+.simple-categories-list .category-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    cursor: pointer;
+    user-select: none;
+}
+.simple-categories-list .category-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-grow: 1;
+    cursor: pointer;
+}
+.simple-categories-list .toggle-arrow {
+    margin-right: 10px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    min-width: 15px;
+    text-align: center;
+}
+.simple-categories-list .category-item.active .toggle-arrow {
+    transform: rotate(90deg);
+}
+.simple-categories-list .category-logo {
+    max-width: 80px;
+    height: auto;
+    margin-right: 10px;
+}
+.simple-categories-list .category-name {
+    color: #333;
+    font-weight: 600;
+    flex-grow: 1;
+}
+/* Estilo para categoría actual */
+.simple-categories-list .category-link.current-category .category-name {
+    color: #0073aa;
+    font-weight: 700;
+}
+.simple-categories-list .subcategories {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    padding-left: 40px;
+}
+.simple-categories-list .subcategory-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+.simple-categories-list .subcategory-item:last-child {
+    border-bottom: none;
+}
+.simple-categories-list .subcategory-item a {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9em;
+    display: block;
+    transition: all 0.2s ease;
+}
+.simple-categories-list .subcategory-item a:hover {
+    color: #000;
+}
+/* Estilo para subcategoría actual */
+.simple-categories-list .subcategory-item.current-subcategory a,
+.simple-categories-list .subcategory-item.current-subcategory a:hover {
+    color: #0073aa;
+    font-weight: 700;
+}
+.simple-categories-list .subcategory-name {
+    display: block;
+}
+
+
+.simple-categories-list .category-name {
+    text-transform: inherit !important;
+}
