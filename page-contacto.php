@@ -24,22 +24,22 @@
 					<input type="hidden" name="session_id" value="3497652349" />
 					<input type="text" name="person_altdrss" placeholder="Additional Commnts" />
 					<div class="form-group">
-						<label>Nombre <span>*</span></label>
-						<input type="text" class="form-control" name="person_name" placeholder="Nombre *" />
+						<label for="person_name">Nombre <span>*</span></label>
+						<input type="text" class="form-control" id="person_name" name="person_name" placeholder="Nombre *" />
 					</div>
 					<div class="form-row">
 						<div class="form-group col-md-6">
-							<label>Email <span>*</span></label>
-							<input type="email" class="form-control" name="person_email" placeholder="Email *" />
+							<label for="person_email">Email <span>*</span></label>
+							<input type="email" class="form-control" id="person_email" name="person_email" placeholder="Email *" />
 						</div>
 						<div class="form-group col-md-6">
-							<label>Teléfono</label>
-							<input type="text" class="form-control" name="person_phone" placeholder="Teléfono" />
+							<label for="person_phone">Teléfono</label>
+							<input type="text" class="form-control" id="person_phone" name="person_phone" placeholder="Teléfono" />
 						</div>
 					</div>
 					<div class="form-group">
-						<label>Mensaje</label>
-						<textarea class="form-control" name="person_message" cols="30" rows="10" placeholder="Mensaje..."></textarea>
+						<label for="person_message">Mensaje</label>
+						<textarea class="form-control" id="person_message" name="person_message" cols="30" rows="10" placeholder="Mensaje..."></textarea>
 					</div>
 					<button type="submit" class="btn btn-primary btn-block btn-lg">Enviar</button>
 				</form>

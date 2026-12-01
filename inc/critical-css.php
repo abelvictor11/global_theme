@@ -15,17 +15,6 @@ function gp_critical_css() {
     img{max-width:100%;height:auto;vertical-align:middle}
     a{color:#007bff;text-decoration:none}
     
-    /* Header crítico */
-    #header{background:#fff;position:relative;z-index:1000}
-    #header .info{background:#343a40;color:#fff;padding:8px 0;font-size:14px}
-    #header .container{max-width:1140px;margin:0 auto;padding:0 15px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:inline-block}
-    .brand img{max-height:60px;width:auto}
-    .nav-main{display:flex}
-    .menu-primary{list-style:none;margin:0;padding:0;display:flex}
-    .menu-primary li{margin:0 15px}
-    .menu-primary a{color:#343a40;font-weight:600;padding:10px 0;display:block}
-    
     /* Carousel crítico */
     #carouselSlides{position:relative;width:100%;overflow:hidden;background:#000}
     .carousel-inner{position:relative}
@@ -36,25 +25,12 @@ function gp_critical_css() {
     /* Container */
     .container{max-width:1140px;margin:0 auto;padding:0 15px}
     
-    /* Ocultar elementos no críticos inicialmente */
-    .carousel-indicators,.carousel-control-prev,.carousel-control-next{opacity:0}
-    
     /* Skeleton loading para LCP */
     .slide-picture{display:block;background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:skeleton 1.5s infinite}
     @keyframes skeleton{0%{background-position:200% 0}100%{background-position:-200% 0}}
     .slide-picture img{opacity:0;transition:opacity .3s}
     .slide-picture img.loaded{opacity:1}
     
-    /* Mobile */
-    @media(max-width:767px){
-        #header .info p span{display:none}
-        #header .info p span:first-child{display:inline}
-        .menu-primary{display:none}
-        #burger{display:block}
-    }
-    @media(min-width:768px){
-        #burger{display:none}
-    }
     </style>
     <?php
 }

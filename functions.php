@@ -150,6 +150,7 @@ function global_scripts() {
     wp_enqueue_style( 'global-bootstrap', get_template_directory_uri() . '/css/bootstrap.css');
     wp_enqueue_style( 'global-style-main', get_template_directory_uri() . '/css/style.css');
     wp_enqueue_style( 'gp-tokens', get_template_directory_uri() . '/css/gp-tokens.css', array('global-style-main'), filemtime( get_template_directory() . '/css/gp-tokens.css' ) );
+    wp_enqueue_script('gp-disclosures', get_theme_file_uri('/js/disclosures.js'), array(), filemtime(get_theme_file_path('/js/disclosures.js')), true);
     $is_min = LOCALHOST ? '' : '.min';
     
 	wp_enqueue_script( 'global-libs', get_template_directory_uri() . '/js/libs'.$is_min.'.js', array('jquery'), '20150820', true );
@@ -695,16 +696,15 @@ add_action('widgets_init', 'custom_woocommerce_widgets_init', 25);
 
 // 2. Mostrar sidebar solo en páginas de categorías y tienda (no en productos individuales)
 function custom_woocommerce_sidebar() {
-    // Mostrar solo en: tienda (shop), categorías de productos, y archivos de productos
-    // NO mostrar en productos individuales (single product)
-    if (is_shop() || is_product_category() || is_product_tag() || is_product_taxonomy()) {
-        echo '<aside id="secondary" class="widget-area">';
-        if (is_active_sidebar('woocommerce-sidebar')) {
-            dynamic_sidebar('woocommerce-sidebar');
-        } else {
-            echo '<div class="widget"><p>Agrega widgets al "Sidebar de Tienda WooCommerce" en Apariencia > Widgets</p></div>';
-        }
-        echo '</aside>';
+    if (!is_product() && (is_shop() || is_product_taxonomy()) && is_active_sidebar('woocommerce-sidebar')) {
+        ?>
+        <aside id="secondary" class="widget-area gp-catalog-sidebar">
+            <details data-gp-catalog-details open>
+                <summary><?php esc_html_e('Categorías del catálogo', 'global'); ?></summary>
+                <?php dynamic_sidebar('woocommerce-sidebar'); ?>
+            </details>
+        </aside>
+        <?php
     }
 }
 add_action('woocommerce_before_main_content', 'custom_woocommerce_sidebar', 5);
@@ -819,19 +819,21 @@ class Simple_Categories_Widget extends WP_Widget {
                 echo '<li class="category-item' . ($has_children ? ' has-children' : '') . ($is_active ? ' active' : '') . '">';
                 
                 echo '<div class="category-header">';
-                if ($has_children) {
-                    echo '<span class="toggle-arrow">▶</span>';
-                }
                 echo '<a href="' . esc_url(get_term_link($category)) . '" class="category-link' . ($is_current_category ? ' current-category' : '') . '">';
                 echo $logo_html . '<span class="category-name">' . esc_html($category->name) . '</span>';
                 echo '</a>';
-                echo '</div>';
-                
-                // Subcategorías
+                $panel_id = wp_unique_id('gp-subcategories-');
                 if ($has_children) {
-                    $should_display = $is_active ? 'style="display: block;"' : 'style="display: none;"';
-                    echo '<ul class="subcategories" ' . $should_display . '>';
-                    
+                    echo '<button type="button" class="gp-disclosure gp-category-toggle" aria-label="' .
+                        esc_attr(sprintf(__('Subcategorías de %s', 'global'), $category->name)) .
+                        '" aria-controls="' . esc_attr($panel_id) .
+                        '" aria-expanded="' . ($is_active ? 'true' : 'false') . '" hidden></button>';
+                }
+                echo '</div>';
+
+                if ($has_children) {
+                    echo '<ul class="subcategories" id="' . esc_attr($panel_id) . '">';
+
                     // También ordenar subcategorías si es necesario
                     $sorted_subcategories = array();
                     foreach ($subcategories as $subcategory) {
@@ -895,141 +897,6 @@ function register_simple_categories_widget() {
     register_widget('Simple_Categories_Widget');
 }
 add_action('widgets_init', 'register_simple_categories_widget', 30);
-
-// 4. Cargar estilos y scripts para el acordeón
-function simple_categories_acordeon_styles() {
-    if (is_woocommerce() || is_product_category() || is_product() || is_shop()) {
-        $css = '
-        .simple-categories-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .simple-categories-list .category-item {
-            margin-bottom: 5px;
-            border-bottom: 1px solid #eee;
-        }
-        .simple-categories-list .category-header {
-    display: flex;
-    align-items: center;
-    padding: 12px 0;
-    cursor: pointer;
-    user-select: none; /* Evita que el texto se seleccione al hacer click */
-}
-
-.simple-categories-list .category-link {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    flex-grow: 1;
-    cursor: pointer; /* Cambia el cursor a pointer para indicar que es clickeable */
-}
-        .simple-categories-list .toggle-arrow {
-            margin-right: 10px;
-            font-size: 12px;
-            transition: transform 0.3s ease;
-            min-width: 15px;
-            text-align: center;
-        }
-        .simple-categories-list .category-item.active .toggle-arrow {
-            transform: rotate(90deg);
-        }
-        .simple-categories-list .category-link {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            flex-grow: 1;
-        }
-        .simple-categories-list .category-logo {
-            max-width: 80px;
-            height: auto;
-            margin-right: 10px;
-        }
-        .simple-categories-list .category-name {
-            color: #333;
-            font-weight: 600;
-            flex-grow: 1;
-        }
-        .simple-categories-list .subcategories {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            padding-left: 40px;
-        }
-        .simple-categories-list .subcategory-item {
-            padding: 8px 0;
-            border-bottom: 1px solid #f5f5f5;
-        }
-        .simple-categories-list .subcategory-item:last-child {
-            border-bottom: none;
-        }
-        .simple-categories-list .subcategory-item a {
-            text-decoration: none;
-            color: #666;
-            font-size: 0.9em;
-            display: block;
-        }
-        .simple-categories-list .subcategory-item a:hover {
-            color: #000;
-        }
-        .simple-categories-list .subcategory-name {
-            display: block;
-        }
-        ';
-        wp_add_inline_style('global-style-main', $css);
-        
-        // JavaScript para el acordeón - VERSIÓN MEJORADA
-$js = '
-jQuery(document).ready(function($) {
-    $(".simple-categories-list .category-header").on("click", function(e) {
-        // Solo procesar si no se hizo click en un enlace dentro del header
-        if (!$(e.target).is("a") && !$(e.target).is("img")) {
-            var $this = $(this);
-            var $categoryItem = $this.closest(".category-item");
-            var $subcategories = $categoryItem.find(".subcategories");
-            var $categoryLink = $this.find(".category-link");
-            
-            if ($subcategories.length) {
-                $categoryItem.toggleClass("active");
-                
-                if ($categoryItem.hasClass("active")) {
-                    $subcategories.slideDown(200);
-                } else {
-                    $subcategories.slideUp(200);
-                }
-                
-                e.preventDefault();
-                return false;
-            }
-        }
-    });
-    
-    // Permitir que los enlaces funcionen normalmente pero previniendo la propagación
-    $(".simple-categories-list .category-link").on("click", function(e) {
-        // Si hay subcategorías, prevenir la navegación y toggle el acordeón
-        var $categoryItem = $(this).closest(".category-item");
-        var $subcategories = $categoryItem.find(".subcategories");
-        
-        if ($subcategories.length > 0) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            $categoryItem.toggleClass("active");
-            if ($categoryItem.hasClass("active")) {
-                $subcategories.slideDown(200);
-            } else {
-                $subcategories.slideUp(200);
-            }
-            
-            return false;
-        }
-    });
-});
-';
-        wp_add_inline_script('global-main', $js);
-    }
-}
-add_action('wp_enqueue_scripts', 'simple_categories_acordeon_styles', 100);
 
 // 5. Script para admin de categorías
 function category_admin_scripts_function($hook) {

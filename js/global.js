@@ -17,7 +17,6 @@ let ww = 0
 let wh = 0
 let dh = 0
 let footer_h = 0
-let is_archive = $('body').hasClass('archive')
 let is_contact = $('body').hasClass('page-contacto')
 
 const init = () => {
@@ -28,25 +27,6 @@ const init = () => {
 		resize_t = setTimeout(function() {
 			resize()
 		}, 100)
-	})
-	if(is_archive){
-		orderby()
-	}
-	$('#burger').on('click', function(){
-		$('#header .nav-main').slideDown()
-		$('html, body').animate({
-        scrollTop: 0
-    }, 500);
-	})
-	
-	// Toggle submenús en móvil (acordeón)
-	$('#header .menu-primary .menu-item-has-children > a').on('click', function(e){
-		if(is_mobile) {
-			e.preventDefault()
-			let parent = $(this).parent()
-			parent.toggleClass('open')
-			parent.find('> .sub-menu').slideToggle(300)
-		}
 	})
 	$('#sidebar-toggle').on('click', function(){
 		$('body').toggleClass('sidebar-on')
@@ -88,14 +68,6 @@ const resizeYoutubes = () => {
 		let new_h = Math.round(original_h * resized)
 		iframe.width(new_w)
 		iframe.height(new_h)
-	})
-};const orderby = () => {
-	$('select.orderby').each(function(){
-		$(this).on('change', function(){
-			let by = $(this).val()
-			let redir = by == 'menu_order' ? '' : '?orderby='+by
-			window.location = ACTUAL_LINK + redir
-		})
 	})
 };const contact = () => {
 	let form = $('#contact-form')

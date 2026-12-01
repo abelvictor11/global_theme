@@ -45,29 +45,36 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 <body <?php body_class($body_class); ?> id="body">
 <?php wp_body_open(); ?>
 	<div id="page">
-		<header id="header">
-			<aside class="info">
-				<div class="container">
-					<button id="burger" type="button" aria-label="<?php esc_attr_e('Menú principal', 'global'); ?>" aria-controls="primary-navigation" class="btn btn-black">
-						<b></b>
-						<b></b>
-						<b></b>
-					</button>
-					<p>
-						<span><i class="icon-phone"></i> <?php echo $OPTIONS['phone'] ?></span>
-						<span><i class="icon-location"></i><?php echo $OPTIONS['address'] ?></span>
-						<span><i class="icon-mail"></i><?php echo $OPTIONS['email'] ?></span>
-					</p>
-					<?php get_search_form() ?>
+		<header id="header" class="gp-masthead">
+			<div class="gp-masthead__utility">
+				<div class="container gp-masthead__utility-inner">
+					<?php if (!empty($OPTIONS['phone'])): ?>
+						<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $OPTIONS['phone'])); ?>"><?php echo esc_html($OPTIONS['phone']); ?></a>
+					<?php endif; ?>
+					<?php if (!empty($OPTIONS['address'])): ?>
+						<span><?php echo esc_html($OPTIONS['address']); ?></span>
+					<?php endif; ?>
+					<?php if (!empty($OPTIONS['email'])): ?>
+						<a href="mailto:<?php echo esc_attr($OPTIONS['email']); ?>"><?php echo esc_html($OPTIONS['email']); ?></a>
+					<?php endif; ?>
 				</div>
-			</aside>
-			<div class="container">		
-				<a class="brand" href="<?php bloginfo('url') ?>">
-					<strong><img src="<?php bloginfo('template_url') ?>/img/logo.png" alt="<?php bloginfo('name') ?>" width="200" height="60" fetchpriority="high"></strong>
+			</div>
+			<div class="container gp-masthead__inner">
+				<a class="gp-masthead__logo" href="<?php echo esc_url(home_url('/')); ?>">
+					<img src="<?php echo esc_url(get_theme_file_uri('/img/logo.png')); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>" width="200" height="60">
 				</a>
-				<nav id="primary-navigation" class="nav-main" aria-label="<?php esc_attr_e('Menú principal', 'global'); ?>">
-					<?php wp_nav_menu(array( 'theme_location' => 'primary', 'menu_class' => 'menu-primary')) ?>
+				<button class="gp-disclosure gp-masthead__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
+					<span class="gp-masthead__menu-icon" aria-hidden="true"></span>
+					<?php esc_html_e('Menú', 'global'); ?>
+				</button>
+				<nav id="primary-navigation" data-submenu-label="<?php esc_attr_e('Submenú', 'global'); ?>" aria-label="<?php esc_attr_e('Menú principal', 'global'); ?>">
+					<?php wp_nav_menu(array(
+						'theme_location' => 'primary',
+						'menu_class' => 'gp-navigation',
+						'container' => false,
+					)); ?>
 				</nav>
+				<div class="gp-masthead__search"><?php get_search_form(); ?></div>
 			</div>
 		</header>
 		<?php if(is_archive() || is_single()): ?><div class="container"><?php endif; ?>
