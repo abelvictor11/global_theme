@@ -709,6 +709,16 @@ function custom_woocommerce_sidebar() {
 }
 add_action('woocommerce_before_main_content', 'custom_woocommerce_sidebar', 5);
 
+// Quitar la miga de pan por defecto de WooCommerce: el tema usa gp_breadcrumbs (con schema BreadcrumbList).
+// Evita la miga de pan DUPLICADA en el PDP.
+remove_action('woocommerce_before_main_content', 'woocommerce_breadcrumb', 20);
+add_action('woocommerce_before_main_content', function () {
+    // En el PDP ya se imprime desde content-single-product.php; aquí solo para archivos/categorías.
+    if (!is_product() && function_exists('gp_breadcrumbs')) {
+        gp_breadcrumbs();
+    }
+}, 20);
+
 // Opcional: desactivar el sidebar por defecto de WooCommerce para evitar duplicados
 add_action('init', function(){
     remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
