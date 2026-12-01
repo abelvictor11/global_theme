@@ -707,6 +707,11 @@ add_action('wp_head', 'gp_preload_resources', 0);
  * Remover query strings de assets estáticos
  */
 function gp_remove_script_version($src) {
+    // Conservar la versión en assets del propio tema para permitir cache-busting
+    // (p. ej. gp-tokens.css versionado con filemtime). Solo limpiar el resto.
+    if (strpos($src, '/wp-content/themes/') !== false) {
+        return $src;
+    }
     if (strpos($src, 'ver=')) {
         $src = remove_query_arg('ver', $src);
     }
