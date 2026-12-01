@@ -63,6 +63,10 @@ function gp_pdp_tech_specs() {
 }
 add_action('woocommerce_single_product_summary', 'gp_pdp_tech_specs', 36);
 
+// Evitar tabla de especificaciones DUPLICADA: el tema ya registra gp_product_specifications
+// más abajo; usamos gp_pdp_tech_specs (mejor ubicada, en el resumen) como única.
+remove_action('woocommerce_after_single_product_summary', 'gp_product_specifications', 25);
+
 /**
  * Mostrar más productos relacionados para alimentar el carousel.
  */
