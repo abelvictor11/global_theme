@@ -124,3 +124,37 @@
 @media (max-width: 560px) {
   .gp-footer__grid { grid-template-columns: 1fr; gap: var(--gp-space-5); }
 }
+
+/* ==========================================================================
+   REFINAMIENTOS (2026-12) — jerarquía de footer, carousel robusto, botones
+   ========================================================================== */
+
+/* Footer: acento superior + jerarquía tipográfica clara */
+#footer.gp-footer { border-top: 3px solid var(--gp-agua); }
+#footer.gp-footer .gp-footer__title {
+  font-size: 15px; font-weight: 700; color: #fff;
+  margin: 0 0 var(--gp-space-4); padding-bottom: var(--gp-space-2);
+  border-bottom: 2px solid var(--gp-agua); display: inline-block;
+}
+#footer.gp-footer .gp-footer__brand-name { font-size: var(--gp-fs-md); margin-bottom: var(--gp-space-2); }
+#footer.gp-footer .gp-footer__brand-text { font-size: 14px; color: #93aec0; }
+#footer.gp-footer .gp-footer__links { gap: 12px; }
+#footer.gp-footer .gp-footer__links a,
+#footer.gp-footer .gp-footer__contact,
+#footer.gp-footer .gp-footer__contact a { font-size: 15px; line-height: 1.5; }
+
+/* Carousel de relacionados: estado previo a Slick se ve como fila (no cuadrícula de 10) */
+.related.products ul.products:not(.slick-initialized) { display: flex; flex-wrap: nowrap; overflow: hidden; }
+.related.products ul.products:not(.slick-initialized) > li.product { flex: 0 0 25%; max-width: 25%; }
+@media (max-width: 992px) { .related.products ul.products:not(.slick-initialized) > li.product { flex-basis: 33.333%; max-width: 33.333%; } }
+@media (max-width: 768px) { .related.products ul.products:not(.slick-initialized) > li.product { flex-basis: 50%; max-width: 50%; } }
+@media (max-width: 480px) { .related.products ul.products:not(.slick-initialized) > li.product { flex-basis: 100%; max-width: 100%; } }
+
+/* Botón "Descarga Ficha Técnica": secundario de marca (sin morado) */
+.product-pdf-download .button,
+.product-pdf-download .button.alt {
+  background: #fff !important; color: var(--gp-profundo) !important;
+  border: 1.5px solid var(--gp-profundo) !important; box-shadow: none !important; font-weight: 600;
+}
+.product-pdf-download .button:hover,
+.product-pdf-download .button.alt:hover { background: var(--gp-profundo) !important; color: #fff !important; }
