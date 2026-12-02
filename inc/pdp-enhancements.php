@@ -8,6 +8,30 @@
  */
 if (!defined('ABSPATH')) exit;
 
+function gp_pdp_whatsapp_quote() {
+    global $product;
+    if (!$product instanceof WC_Product) {
+        return;
+    }
+
+    $product_name = wp_strip_all_tags($product->get_name());
+    $sku = $product->get_sku();
+    $reference = $sku ? sprintf(__(' (ref. %s)', 'global'), $sku) : '';
+    $message = sprintf(
+        __("Hola, quisiera cotizar este producto: %1$s%2$s.\n%3$s", 'global'),
+        $product_name,
+        $reference,
+        $product->get_permalink()
+    );
+    $url = 'https://wa.me/573162543028?text=' . rawurlencode($message);
+    ?>
+    <p class="gp-pdp-quote">
+        <a class="btn btn-primary" href="<?php echo esc_url($url); ?>"><?php esc_html_e('Cotizar por WhatsApp', 'global'); ?></a>
+    </p>
+    <?php
+}
+add_action('woocommerce_single_product_summary', 'gp_pdp_whatsapp_quote', 34);
+
 /**
  * Especificaciones técnicas visibles después del resumen.
  */

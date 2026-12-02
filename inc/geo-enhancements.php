@@ -26,7 +26,11 @@ function gp_geo_faqs() {
         ),
         array(
             'q' => '¿Global Pacific ofrece soporte técnico?',
-            'a' => 'Sí. Cuenta con un área de soporte técnico que acompaña la selección, instalación y uso de sus productos y equipos.'
+            'a' => 'Sí. El equipo de soporte técnico puede orientarte sobre la selección, instalación y uso de los equipos. Escríbenos por WhatsApp al',
+            'link' => array(
+                'text' => '314 889 3678',
+                'url' => 'https://wa.me/573148893678',
+            ),
         ),
         array(
             'q' => '¿En qué zona opera Global Pacific?',
@@ -55,7 +59,7 @@ function gp_geo_faq_schema() {
             'name' => $f['q'],
             'acceptedAnswer' => array(
                 '@type' => 'Answer',
-                'text' => $f['a'],
+                'text' => $f['a'] . (isset($f['link']['text']) ? ' ' . $f['link']['text'] . '.' : ''),
             ),
         );
     }
@@ -87,7 +91,10 @@ function gp_geo_render_faq() {
                 <?php foreach ($faqs as $i => $f): ?>
                     <details class="gp-faq-item"<?php echo $i === 0 ? ' open' : ''; ?>>
                         <summary class="gp-faq-q"><?php echo esc_html($f['q']); ?></summary>
-                        <div class="gp-faq-a"><p><?php echo esc_html($f['a']); ?></p></div>
+                        <div class="gp-faq-a">
+                            <p><?php echo esc_html($f['a']); ?><?php if (!empty($f['link']['url']) && isset($f['link']['text'])): ?>
+                                <a href="<?php echo esc_url($f['link']['url']); ?>"><?php echo esc_html($f['link']['text']); ?></a>.<?php endif; ?></p>
+                        </div>
                     </details>
                 <?php endforeach; ?>
             </div>

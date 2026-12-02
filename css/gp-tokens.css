@@ -1641,3 +1641,29 @@ body.woocommerce.archive .gp-catalog-toolbar .woocommerce-ordering { max-width: 
     outline-offset: -2px;
   }
 }
+
+.gp-pdp-quote {
+  margin: 1rem 0 .625rem;
+}
+
+.gp-pdp-quote .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-color: var(--gp-profundo);
+  background: var(--gp-profundo);
+  color: #fff;
+  font-weight: 650;
+}
+
+.gp-pdp-quote .btn:hover {
+  border-color: var(--gp-profundo-900);
+  background: var(--gp-profundo-900);
+}
+
+#preguntas-frecuentes .gp-faq-a a {
+  color: var(--gp-profundo);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
