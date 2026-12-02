@@ -51,14 +51,22 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 					<?php if (!empty($OPTIONS['address'])): ?>
 						<span class="gp-masthead__address"><i class="icon-location" aria-hidden="true"></i><?php echo esc_html($OPTIONS['address']); ?></span>
 					<?php endif; ?>
-					<div class="gp-masthead__contact">
-						<?php if (!empty($OPTIONS['phone'])): ?>
-							<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $OPTIONS['phone'])); ?>"><i class="icon-phone" aria-hidden="true"></i><span><?php echo esc_html($OPTIONS['phone']); ?></span></a>
-						<?php endif; ?>
-						<?php if (!empty($OPTIONS['email'])): ?>
-							<a href="mailto:<?php echo esc_attr($OPTIONS['email']); ?>"><i class="icon-mail" aria-hidden="true"></i><span><?php echo esc_html($OPTIONS['email']); ?></span></a>
-						<?php endif; ?>
-					</div>
+					<?php if (!empty($OPTIONS['phone']) || !empty($OPTIONS['email'])): ?>
+						<div class="gp-masthead__contact-carousel" data-gp-carousel>
+							<div class="gp-masthead__contact" id="gp-header-contact" data-gp-carousel-track>
+								<?php if (!empty($OPTIONS['phone'])): ?>
+									<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $OPTIONS['phone'])); ?>"><i class="icon-phone" aria-hidden="true"></i><span><?php echo esc_html($OPTIONS['phone']); ?></span></a>
+								<?php endif; ?>
+								<?php if (!empty($OPTIONS['email'])): ?>
+									<a href="mailto:<?php echo esc_attr($OPTIONS['email']); ?>"><i class="icon-mail" aria-hidden="true"></i><span><?php echo esc_html($OPTIONS['email']); ?></span></a>
+								<?php endif; ?>
+							</div>
+							<div class="gp-carousel__controls" hidden>
+								<button type="button" data-previous aria-controls="gp-header-contact" aria-label="<?php esc_attr_e('Contacto anterior', 'global'); ?>"></button>
+								<button type="button" data-next aria-controls="gp-header-contact" aria-label="<?php esc_attr_e('Siguiente contacto', 'global'); ?>"></button>
+							</div>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
 			<div class="container gp-masthead__inner">
