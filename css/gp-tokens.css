@@ -1241,7 +1241,7 @@ body.home .gp-home .gp-interest__header .h2,
   gap: 1rem;
 }
 
-.gp-home .gp-interest__track .card {
+.gp-interest__track .card {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--gp-linea);
@@ -1262,7 +1262,7 @@ body.home .gp-home .gp-interest__header .h2,
   outline-offset: 2px;
 }
 
-.gp-home .gp-interest__track .card-title {
+.gp-interest__track .card-title {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   line-height: 1.35;
 }
@@ -1536,4 +1536,38 @@ body.woocommerce.archive .gp-catalog-toolbar .woocommerce-ordering { max-width: 
 
 @media (max-width: 767.98px) {
   .gp-blog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.gp-related-posts {
+  margin-block: clamp(1.5rem, 4vw, 3rem);
+  padding-block-start: clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid var(--gp-linea);
+}
+
+.gp-related-posts .gp-interest__header .h2 {
+  margin: 0;
+  color: var(--gp-profundo-900);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  text-align: start;
+  text-transform: none;
+}
+
+.gp-related-posts .h2::after { content: none; }
+
+.gp-related-posts .gp-interest__track {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1rem) / 2);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  padding-block: .25rem .625rem;
+}
+
+.gp-related-posts .gp-interest__track .card { scroll-snap-align: start; }
+.gp-related-posts .card:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 767.98px) {
+  .gp-related-posts .gp-interest__track { grid-auto-columns: 86%; }
 }
