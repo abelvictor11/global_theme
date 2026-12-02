@@ -18,11 +18,10 @@ function gp_pdp_whatsapp_quote() {
     $sku = $product->get_sku();
     $reference = $sku ? sprintf(__(' (ref. %s)', 'global'), $sku) : '';
     $message = sprintf(
-        __("Hola, quisiera cotizar este producto: %1$s%2$s.\n%3$s", 'global'),
+        __('Hola, quisiera cotizar este producto: %1$s%2$s.', 'global'),
         $product_name,
-        $reference,
-        $product->get_permalink()
-    );
+        $reference
+    ) . "\n" . $product->get_permalink();
     $url = 'https://wa.me/573162543028?text=' . rawurlencode($message);
     ?>
     <p class="gp-pdp-quote">
