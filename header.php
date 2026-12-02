@@ -76,7 +76,15 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 						'container' => false,
 					)); ?>
 				</nav>
-				<div class="gp-masthead__search"><?php get_search_form(); ?></div>
+				<div class="gp-masthead__search">
+					<form role="search" method="get" class="search-form" action="<?php echo esc_url(home_url('/')); ?>">
+						<label>
+							<span class="screen-reader-text"><?php esc_html_e('Buscar en el sitio', 'global'); ?></span>
+							<input class="search-field" type="search" name="s" value="<?php echo esc_attr(get_search_query(false)); ?>" placeholder="<?php esc_attr_e('Buscar …', 'global'); ?>">
+						</label>
+						<button class="search-submit" type="submit" aria-label="<?php esc_attr_e('Buscar', 'global'); ?>"><span class="icon-search" aria-hidden="true"></span></button>
+					</form>
+				</div>
 			</div>
 		</header>
 		<?php if(is_archive() || is_single()): ?><div class="container"><?php endif; ?>

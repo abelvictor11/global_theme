@@ -621,15 +621,20 @@ body#body {
 }
 
 .gp-masthead__search .search-submit {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
   border: 0;
   border-radius: 0 .4rem .4rem 0;
-  padding-inline: .75rem;
   background: var(--gp-profundo);
   color: #fff;
-  font-size: .875rem;
-  font-weight: 650;
+  font-size: 1rem;
   cursor: pointer;
 }
+
+.gp-masthead__search .search-submit:hover { background: var(--gp-profundo-900); }
 
 #primary-navigation { grid-column: 2; grid-row: 1; min-width: 0; }
 #primary-navigation ul { list-style: none; padding: 0; margin: 0; }
