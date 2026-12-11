@@ -13,6 +13,9 @@ include('inc/seo-advanced.php');
 include('inc/geo-enhancements.php');
 include('inc/pdp-enhancements.php');
 
+// Tracking de eventos GA4/GTM (whatsapp_click, etc.)
+include('inc/tracking-events.php');
+
 // Critical CSS - Optimización de Core Web Vitals
 include('inc/critical-css.php');
 
