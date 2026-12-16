@@ -280,6 +280,120 @@ function gp_schema_json_ld() {
 add_action('wp_head', 'gp_schema_json_ld', 2);
 
 /**
+ * Schema Product para PDP — independiente de Yoast.
+ *
+ * Yoast (sin el addon WooCommerce SEO) no emite schema de producto, y
+ * gp_schema_json_ld() se desactiva cuando Yoast está presente. Esta función
+ * agrega SIEMPRE un nodo Product con marca, SKU, imagen, descripción,
+ * additionalProperty (desde los atributos visibles del producto) y, cuando
+ * hay precio, la Offer con disponibilidad. No duplica Organization/WebSite:
+ * emite solo el nodo Product, complementando el grafo de Yoast.
+ */
+function gp_product_schema() {
+    if (!function_exists('wc_get_product') || !is_singular('product')) {
+        return;
+    }
+    $product = wc_get_product(get_the_ID());
+    if (!$product) {
+        return;
+    }
+
+    $url = get_permalink();
+    $schema = array(
+        '@context'         => 'https://schema.org',
+        '@type'            => 'Product',
+        '@id'              => $url . '#product',
+        'name'             => $product->get_name(),
+        'url'              => $url,
+        'mainEntityOfPage' => $url,
+    );
+
+    // Descripción: corta si existe, si no la larga; sin HTML y recortada.
+    $desc = $product->get_short_description();
+    if (!$desc) {
+        $desc = $product->get_description();
+    }
+    $desc = trim(wp_strip_all_tags($desc));
+    if ($desc !== '') {
+        $schema['description'] = mb_substr($desc, 0, 500);
+    }
+
+    if ($product->get_sku()) {
+        $schema['sku'] = $product->get_sku();
+    }
+
+    $img = wp_get_attachment_url($product->get_image_id());
+    if ($img) {
+        $schema['image'] = $img;
+    }
+
+    // Marca (taxonomía product_brand)
+    $brands = wp_get_post_terms(get_the_ID(), 'product_brand', array('fields' => 'names'));
+    if (!is_wp_error($brands) && !empty($brands)) {
+        $schema['brand'] = array('@type' => 'Brand', 'name' => $brands[0]);
+    }
+
+    // additionalProperty desde atributos visibles del producto
+    $props = array();
+    foreach ($product->get_attributes() as $attr) {
+        if (!is_object($attr) || !method_exists($attr, 'get_visible')) {
+            continue;
+        }
+        if (!$attr->get_visible()) {
+            continue;
+        }
+        $label = wc_attribute_label($attr->get_name(), $product);
+        if ($attr->is_taxonomy()) {
+            $terms = wc_get_product_terms(get_the_ID(), $attr->get_name(), array('fields' => 'names'));
+            $value = is_array($terms) ? implode(', ', $terms) : '';
+        } else {
+            $value = implode(', ', (array) $attr->get_options());
+        }
+        $value = trim(wp_strip_all_tags($value));
+        if ($value !== '') {
+            $props[] = array(
+                '@type' => 'PropertyValue',
+                'name'  => $label,
+                'value' => $value,
+            );
+        }
+    }
+    if (!empty($props)) {
+        $schema['additionalProperty'] = $props;
+    }
+
+    // Offer: solo cuando hay precio (catálogo con cotización por WhatsApp
+    // deja muchos productos sin precio).
+    $price = $product->get_price();
+    if ($price !== '' && $price !== null) {
+        $schema['offers'] = array(
+            '@type'         => 'Offer',
+            'url'           => $url,
+            'priceCurrency' => get_woocommerce_currency(),
+            'price'         => wc_format_decimal($price, wc_get_price_decimals()),
+            'availability'  => $product->is_in_stock()
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+            'seller'        => array('@type' => 'Organization', 'name' => get_bloginfo('name')),
+        );
+    }
+
+    // aggregateRating solo si hay reseñas reales
+    if ($product->get_review_count() > 0 && (float) $product->get_average_rating() > 0) {
+        $schema['aggregateRating'] = array(
+            '@type'       => 'AggregateRating',
+            'ratingValue' => $product->get_average_rating(),
+            'reviewCount' => $product->get_review_count(),
+        );
+    }
+
+    echo '<script type="application/ld+json">'
+        . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        . '</script>' . "\n";
+}
+add_action('wp_head', 'gp_product_schema', 3);
+
+/**
  * Generar schema de breadcrumbs
  */
 function gp_get_breadcrumb_schema() {
