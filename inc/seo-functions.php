@@ -349,7 +349,9 @@ function gp_product_schema() {
         } else {
             $value = implode(', ', (array) $attr->get_options());
         }
-        $value = trim(wp_strip_all_tags($value));
+        // Quitar solo etiquetas HTML bien formadas; wp_strip_all_tags trata "<60"
+        // como inicio de etiqueta y borraría valores como "<60 dB(A)".
+        $value = trim(preg_replace('/<[a-z!\/][^>]*>/i', '', (string) $value));
         if ($value !== '') {
             $props[] = array(
                 '@type' => 'PropertyValue',

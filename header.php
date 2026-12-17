@@ -33,12 +33,14 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https"
 	var ACTUAL_LINK = '<?php echo $actual_link ?>';
 </script>
 <?php if(PRODUCTION): ?>
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-119386271-1"></script>
+	<?php /* UA-119386271-1 retirado: GA Universal dejó de procesar datos en jul-2023.
+	   La librería gtag.js real y el envío a GA4 los provee el Google Tag GT-PBN5ZH43
+	   (inyectado por plugin, no por el tema). Se conserva el stub gtag()/dataLayer para
+	   que los eventos del tema (p.ej. whatsapp_click) queden encolados. */ ?>
 	<script>
 	  window.dataLayer = window.dataLayer || [];
 	  function gtag(){dataLayer.push(arguments);}
 	  gtag('js', new Date());
-	  gtag('config', 'UA-119386271-1');
 	</script>
 <?php endif ?>
 </head>
